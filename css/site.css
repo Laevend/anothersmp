@@ -205,6 +205,25 @@ span.cond-unset::before { content: none; }
 .asmp-clip-frame > video,
 .asmp-clip-frame > iframe,
 .asmp-clip-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+/* A video's preview image covers it until it plays, then fades away; a spinner shows while it loads. The frame
+   takes the video's own shape (set by js/site.js) */
+.asmp-clip-frame.has-video { background: #000; }
+.asmp-clip-frame > img.asmp-clip-poster { z-index: 1; pointer-events: none; transition: opacity .4s ease; }
+.asmp-clip-frame.is-playing > img.asmp-clip-poster { opacity: 0; }
+.asmp-clip-frame.is-loading::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%; top: 50%;
+  width: 2.5rem; height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border: 2px solid rgba(255,255,255,.25);
+  border-top-color: var(--ms-gold);
+  border-radius: 50%;
+  animation: asmp-clip-spin .8s linear infinite;
+  pointer-events: none;
+}
+@keyframes asmp-clip-spin { to { transform: rotate(360deg); } }
 .asmp-clip-empty {
   position: absolute;
   inset: 0;

@@ -124,6 +124,7 @@
   });
 
   // Clips: a video file, a YouTube link or an image
+  const lazyVideos = [];
   document.querySelectorAll('figure[data-clip]').forEach((fig) => {
     const id = fig.dataset.clip;
     const src = CLIPS[id];
@@ -142,11 +143,54 @@
       const img = el('img'); img.src = src; img.alt = fig.querySelector('figcaption')?.textContent || ''; img.loading = 'lazy';
       frame.appendChild(img);
     } else {
+      // A video: its preview image (the same name, .jpg) shows at once and is the frame's shape; the video itself
+      // only loads once the clip comes near the screen (see below)
+      const poster = String(src).replace(/\.(mp4|webm|mov)(\?.*)?$/i, '.jpg');
+      const img = el('img', 'asmp-clip-poster');
+      Object.assign(img, { src: poster, alt: '', loading: 'lazy', decoding: 'async' });
+      img.addEventListener('load', () => { if (img.naturalWidth) frame.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`; });
+      img.addEventListener('error', () => img.remove());
       const v = el('video');
-      Object.assign(v, { src, controls: true, muted: true, loop: true, playsInline: true, preload: 'metadata' });
-      frame.appendChild(v);
+      Object.assign(v, { controls: true, muted: true, defaultMuted: true, loop: true, playsInline: true, preload: 'none' });
+      v.setAttribute('aria-label', fig.querySelector('figcaption')?.textContent || id);
+      v.dataset.src = src;
+      v.dataset.poster = poster;
+      v.addEventListener('loadedmetadata', () => { if (v.videoWidth) frame.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; });
+      v.addEventListener('playing', () => { frame.classList.remove('is-loading'); frame.classList.add('is-playing'); });
+      frame.classList.add('has-video');
+      frame.append(v, img);
+      lazyVideos.push(v);
     }
   });
+
+  // Videos load when they come within a screen or so of being seen, play (muted, looped) while on screen and pause
+  // when scrolled away. With reduced motion asked for, they load but wait for a press of play
+  if (lazyVideos.length) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const load = (v) => {
+      if (!v.dataset.src) return;
+      const frame = v.parentElement;
+      v.poster = v.dataset.poster;
+      v.preload = still ? 'metadata' : 'auto';
+      v.src = v.dataset.src;
+      delete v.dataset.src;
+      if (still) frame.classList.add('is-playing');
+      else frame.classList.add('is-loading');
+    };
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { load(e.target); near.unobserve(e.target); }
+      }), { rootMargin: '600px 0px' });
+      const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) { if (!still) { load(v); v.play().catch(() => {}); } }
+        else if (!v.paused) v.pause();
+      }), { threshold: 0.4 });
+      lazyVideos.forEach((v) => { near.observe(v); seen.observe(v); });
+    } else {
+      lazyVideos.forEach(load);
+    }
+  }
 
   // A note at the end of a page while anything on it is unfilled
   const prose = document.querySelector('.asmp-prose');

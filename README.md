@@ -30,6 +30,14 @@ Each page has clip slots. Put a link next to a slot's id in `js/clips.js`:
 a video file you drop in `clips/` (`"clips/raid-start.mp4"`), a YouTube link,
 or a GIF. Leave it `null` to keep the placeholder.
 
+A video shows its preview image (`clips/<id>.jpg`, the same name as the video)
+until it comes near the screen; then it loads, and plays muted and looped while
+on screen. To add a clip: make it small for the web, and take its first frame
+as the preview (ffmpeg, in the folder with the recording):
+
+    ffmpeg -i recording.mp4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -an -movflags +faststart clips/<id>.mp4
+    ffmpeg -i clips/<id>.mp4 -frames:v 1 -q:v 4 clips/<id>.jpg
+
 ## Files
 
     *.html            the pages (generated; edit the text there or ask for changes)
