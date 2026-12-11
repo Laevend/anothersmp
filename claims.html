@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims — Another SMP</title>
+  <meta name="description" content="Your base is protected one chunk at a time. Place a Chunk Protector in a chunk and it belongs to your team.">
+  <link rel="icon" type="image/png" href="img/logo-512.png">
+  <link rel="apple-touch-icon" href="img/logo-512.png">
+  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/mostudio-theme.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="ms-layout">
+
+  <aside class="ms-sidebar" id="ms-sidebar">
+    <div class="ms-sidebar-head">
+      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+        <img src="img/logo-512.png" alt="">
+        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
+      </a>
+      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
+              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
+        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="ms-nav" aria-label="Main">
+<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
+<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
+<a href="claims.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
+<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
+<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
+<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
+<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
+<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
+<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
+<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
+<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
+    </nav>
+
+    <div class="ms-sidebar-footer">
+      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </aside>
+
+  <main class="ms-main">
+    <div class="asmp-page">
+      <div class="asmp-grid">
+        <article>
+          <header class="asmp-head">
+            <img src="img/items/reinforced_deepslate.png" class="asmp-head-icon mc-block" alt="" loading="lazy">
+            <span class="ms-eyebrow">Fort &middot; Bases</span>
+            <h1 class="ms-title">Claims</h1>
+            <p class="ms-rule">Your base is protected one chunk at a time. Place a Chunk Protector in a chunk and it belongs to your team.</p>
+          </header>
+          <div class="facts"><div class="fact"><span class="ms-eyebrow">Most chunks a team can claim</span><div class="fact-value"><span data-v="fort.max_claim_size"></span></div></div><div class="fact"><span class="ms-eyebrow">Spawn is safe for</span><div class="fact-value"><span data-v="fort.no_claiming_radius"></span></div><div class="fact-note">No claiming this close to spawn</div></div><div class="fact"><span class="ms-eyebrow">Protector starts with</span><div class="fact-value"><span data-v="fort.raids.chunk_protector_start_duration"></span></div></div><div class="fact"><span class="ms-eyebrow">Protector holds up to</span><div class="fact-value"><span data-v="fort.raids.chunk_protector_max_duration"></span></div></div></div>
+          <div class="asmp-prose">
+<section id="chunks">
+<h2>Land is claimed in chunks</h2>
+
+<p>The world is divided into <strong>chunks</strong>: columns 16 blocks wide and 16 blocks long that go from the bottom of the world to the sky. A claim is simply a set of chunks that belong to your team. Inside them, players outside your team cannot build, break, open your chests or use your doors.</p>
+<p>To see chunk borders in the game, press <kbd>F3</kbd> + <kbd>G</kbd>. To see who owns the chunks around you, type <code>/fort map</code>.</p>
+<div class="callout"><i class="bi bi-info-circle" aria-hidden="true"></i><div><span class="callout-title">Limits</span><p>You cannot claim within <span data-v="fort.no_claiming_radius"></span> of world spawn, and your team can claim at most <span data-v="fort.max_claim_size"></span> in total.</p></div></div>
+
+</section>
+<section id="protector">
+<h2>Claiming with a Chunk Protector</h2>
+
+<p>You claim a chunk by <strong>placing a Chunk Protector in it</strong>. The chunk instantly becomes part of your team&rsquo;s claim. Chunk Protectors are crafted:</p>
+<div class="recipe">
+  <div class="recipe-craft">
+    <div><div class="recipe-grid"><span class="mc-slot has-item" tabindex="0" aria-label="Iron Ingot"><img src="img/items/iron_ingot.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Ingot</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Ingot"><img src="img/items/iron_ingot.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Ingot</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Ingot"><img src="img/items/iron_ingot.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Ingot</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Nugget"><img src="img/items/iron_nugget.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Nugget</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Deepslate"><img src="img/items/deepslate.png" class="mc-block" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Deepslate</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Nugget"><img src="img/items/iron_nugget.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Nugget</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Ingot"><img src="img/items/iron_ingot.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Ingot</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Ingot"><img src="img/items/iron_ingot.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Ingot</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Iron Ingot"><img src="img/items/iron_ingot.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Iron Ingot</b></span></span></div><span class="recipe-station">Crafting table</span></div>
+    <i class="bi bi-arrow-right recipe-arrow" aria-hidden="true"></i>
+    <div class="recipe-result"><span class="mc-slot has-item" tabindex="0" aria-label="Chunk Protector"><img src="img/items/reinforced_deepslate.png" class="mc-block" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="n-green">Chunk Protector</b><span>Protects a chunk for your team</span></span></span></div>
+  </div>
+  <div class="recipe-body">
+    <span class="ms-eyebrow">Crafting</span>
+    <h3>Chunk Protector</h3>
+    <p>Six iron ingots, two iron nuggets and a block of deepslate. It looks like reinforced deepslate.</p><p>Place it anywhere in the chunk you want, but somewhere safe: if it is broken, the chunk is no longer claimed.</p>
+  </div>
+</div>
+<h3>Where you can place one</h3>
+<ul><li>Your <strong>first</strong> chunk in a world can go anywhere (outside spawn).<span data-if="fort.raids.chunks_must_touch"> Every chunk after that must <strong>touch</strong> a chunk your team already claimed in that world, so your claim grows as one piece.</span><span data-unless="fort.raids.chunks_must_touch"> After that, you can claim any chunk, touching or not.</span></li><li>Not while your team is <strong>in a raid</strong>: <em>&ldquo;You cannot place a chunk protector while your team is in a raid!&rdquo;</em></li><li>Not while anyone <strong>outside your team</strong> is standing in that chunk, or their <a href="sleepers.html">sleeper</a> is lying there.</li><li>Not if your team already has <span data-v="fort.max_claim_size"></span>: <strong>that is the most a team can claim</strong>.</li></ul>
+<p>To give a chunk back, break your own Chunk Protector, or stand in the chunk and type <code>/fort unclaim</code>.</p>
+<figure class="asmp-clip" data-clip="claims-place-protector">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Placing a Chunk Protector</span>
+      <span class="asmp-clip-hint">Craft a protector, place it, and show the claim border appearing around the chunk and the label floating above the protector.</span>
+      <code>claims-place-protector</code>
+    </div>
+  </div>
+  <figcaption>Placing a Chunk Protector</figcaption>
+</figure>
+
+</section>
+<section id="timer">
+<h2>Keeping your protectors alive</h2>
+
+<div data-if="fort.raids.chunk_protector_duration_enabled">
+<p>Chunk Protectors do not last forever on their own. Each one has a <strong>timer</strong>, shown in the label floating above it along with your team&rsquo;s name<span data-if="fort.raids.chunk_protector_can_be_seen_through_blocks"> (you can see the label through walls)</span>.</p>
+<div class="flow"><div class="flow-step"><span class="ms-eyebrow">Step 1</span><b>Placed</b><span>A new protector starts with <span data-v="fort.raids.chunk_protector_start_duration"></span>.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 2</span><b>Someone is online</b><span>While at least one member of your team is online, every second adds <span data-v="fort.raids.chunk_protector_earn_rate_per_second"></span>, up to <span data-v="fort.raids.chunk_protector_max_duration"></span>.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 3</span><b>Everyone is offline</b><span>While nobody on your team is online, every second takes away <span data-v="fort.raids.chunk_protector_lose_rate_per_second"></span>.</span></div></div>
+<p>So the more your team plays, the longer your base keeps itself protected while you are away. A team that stops playing for a long time is left unprotected.</p>
+<h3>When a timer runs out</h3>
+<p>The protector <strong>expires</strong>: it stays where it is with an <strong>Expired</strong> label, but its chunk is <strong>not protected</strong>. Anyone can build, break and take things there, and anyone can break the expired protector, which unclaims the chunk.</p>
+<p>As soon as a member of your team comes back online, the protector starts earning time again and the chunk is protected once more. You do not need to replace it.</p>
+</div>
+<div data-unless="fort.raids.chunk_protector_duration_enabled">
+<p>Chunk Protectors have no timer: a chunk stays claimed until its protector is broken.</p>
+</div>
+<figure class="asmp-clip" data-clip="claims-hologram">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: A protector’s timer</span>
+      <span class="asmp-clip-hint">Show the floating label above a protector with the team name and time left, and the time going up while a member is online.</span>
+      <code>claims-hologram</code>
+    </div>
+  </div>
+  <figcaption>A protector’s timer</figcaption>
+</figure>
+
+</section>
+<section id="protected">
+<h2>What your claim protects</h2>
+
+<p>Outside of a raid, players who are not in your team cannot do any of these in your claim:</p>
+<div class="table-responsive"><table class="table rules-table"><tbody>
+<tr><td><img src="img/items/cobblestone.png" class="mc-inline mc-block" alt="" loading="lazy"></td><td><b>Build or break</b> blocks, including farming crops and harvesting.</td></tr>
+<tr><td><img src="img/items/furnace.png" class="mc-inline mc-block" alt="" loading="lazy"></td><td><b>Open storage</b>: chests, barrels, shulker boxes, hoppers, furnaces, item frames, armour stands, chest boats and minecarts.</td></tr>
+<tr><td><img src="img/items/oak_planks.png" class="mc-inline mc-block" alt="" loading="lazy"></td><td><b>Use doors</b>, trapdoors and fence gates.</td></tr>
+<tr><td><img src="img/items/lava_bucket.png" class="mc-inline mc" alt="" loading="lazy"></td><td><b>Pour liquids</b>, light fires or set off explosives.</td></tr>
+<tr><td><img src="img/items/name_tag.png" class="mc-inline mc" alt="" loading="lazy"></td><td><b>Touch your animals</b>: hurting, leading, shearing, riding or trading with your villagers.</td></tr>
+<tr><td><img src="img/items/respawn_anchor.png" class="mc-inline mc-block" alt="" loading="lazy"></td><td><b>Set their spawn</b> in your beds or respawn anchors.</td></tr>
+<tr><td><img src="img/items/redstone.png" class="mc-inline mc" alt="" loading="lazy"></td><td><b>Use your redstone</b>: buttons and levers (unless you turn on traps, below).</td></tr>
+</tbody></table></div>
+<p>During a raid things change: see <a href="raiding.html">Raiding</a>. Some things work for everyone in a raid claim: anyone may get in a boat or minecart while one of your team is online, and anyone can pick up the items a player drops when they die.</p>
+<h3>Getting in from outside</h3>
+<p>Raiders cannot get around a claim by working from just outside its border:</p>
+<ul><li><strong>Trees and bone meal</strong> outside cannot grow into the claim.</li><li><strong>Dispensers, redstone and arrows</strong> from outside cannot reach into it.</li><li><strong>Explosions</strong> in a neighbouring claim break nothing in it. Explosions in the wilderness follow the claim&rsquo;s <strong>Explosives</strong> setting.</li><li><strong>Chorus fruit</strong> cannot teleport anyone across the border.</li></ul>
+<figure class="asmp-clip" data-clip="claims-borders">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Border protection</span>
+      <span class="asmp-clip-hint">Prime TNT or fire arrows from just outside a claim and show nothing inside being harmed.</span>
+      <code>claims-borders</code>
+    </div>
+  </div>
+  <figcaption>Border protection</figcaption>
+</figure>
+
+</section>
+<section id="behaviours">
+<h2>Claim behaviours</h2>
+
+<p>Each claim has <strong>behaviours</strong>: switches for how the world acts inside it. Any member of the team can change them in <code>/fort manage-here</code> &rarr; <strong>Behaviours</strong>, or with <code>/fort behaviour &lt;behaviour&gt; &lt;true|false&gt;</code>. Type <code>/fort behaviours</code> to see the current ones.</p>
+<div class="row g-4">
+<div class="col-md-6"><h3 class="mt-0">World</h3><ul><li>Fire spreading, blocks burning, blocks igniting</li><li>Explosives (TNT, creepers)</li><li>Fluids flowing, drainage</li><li>Crops trampled, rabbits eating crops</li><li>Endermen moving blocks, ravagers and withers breaking blocks, zombies breaking doors</li><li>Mobs spawning naturally, from spawners and trial spawners; golems and withers being built</li><li>Mob aggression, nether portals forming</li></ul></div>
+<div class="col-md-6"><h3 class="mt-0">Moving items and blocks</h3><ul><li>Hoppers taking items into or out of the claim</li><li>Copper golems carrying items into or out of the claim</li><li>Pistons pushing or pulling blocks across the border</li><li>Sculk sensors hearing things outside the claim</li></ul>
+<h3>Traps</h3>
+<p>These let players <em>outside</em> your team set off things in your claim, so you can build traps for raiders:</p><ul><li>Pressure plates, tripwires, detector rails</li><li>Sculk sensors, target blocks</li><li>Buttons, levers</li><li>Trapped chests, lecterns (reading only)</li></ul></div>
+</div>
+
+</section>
+<section id="manage">
+<h2>The claim menu</h2>
+
+<p><code>/fort manage-here</code> opens the menu for the claim you are standing in; <code>/fort manage</code> lists all of yours. From it you can:</p>
+<ul><li><strong>Rename</strong> the claim (left-click it at the top) and set a <strong>subtitle</strong>.</li><li><strong>Change its icon</strong> (left-click it holding an item).</li><li>Turn the <strong>name shown on entering</strong> on or off (right-click it). When on, players walking in see your claim&rsquo;s name as a title.</li><li>See your <strong>team members</strong> and change the claim&rsquo;s <strong>behaviours</strong>.</li><li>Change the <strong>border</strong>: its animation, its glow effect, and whether it is always shown.</li></ul>
+<p>To see what a border effect looks like before choosing it, stand anywhere and type <code>/fort preview-effect</code>.</p>
+<figure class="asmp-clip" data-clip="claims-menu">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: The claim menu</span>
+      <span class="asmp-clip-hint">A quick tour of /fort manage-here: renaming, the icon, team members, behaviours and borders.</span>
+      <code>claims-menu</code>
+    </div>
+  </div>
+  <figcaption>The claim menu</figcaption>
+</figure>
+
+</section>
+<section id="commands">
+<h2>Claim commands</h2>
+<div class="table-responsive"><table class="table cmds"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/fort map</code></td><td>A top-down map of the chunks around you and who claimed them.</td></tr><tr><td><code>/fort unclaim</code></td><td>Gives the chunk you are standing in back to the wilderness.</td></tr><tr><td><code>/fort manage</code></td><td>The claim menu: your claims, members, behaviours.</td></tr><tr><td><code>/fort manage-here</code></td><td>The menu for the claim you are standing in.</td></tr><tr><td><code>/fort behaviours</code></td><td>Lists the behaviours of the claim you are standing in.</td></tr><tr><td><code>/fort behaviour &lt;behaviour&gt; &lt;true|false&gt;</code></td><td>Turns a behaviour on or off.</td></tr><tr><td><code>/fort colour &lt;#hex&gt;</code></td><td>Sets your team&rsquo;s colour.</td></tr><tr><td><code>/fort preview-effect</code></td><td>Plays a border effect where you stand, without claiming.</td></tr></tbody></table></div>
+</section>
+
+          </div>
+          <nav class="pager" aria-label="Pages"><a href="teams.html"><span class="ms-eyebrow">Previous</span><b>Teams</b></a><a href="raiding.html"><span class="ms-eyebrow">Next</span><b>Raiding</b></a></nav>
+        </article>
+        <aside class="toc" aria-label="On this page">
+          <span class="ms-eyebrow">On this page</span>
+          <ol></ol>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/mostudio.js"></script>
+<script src="js/values.js"></script>
+<script src="js/clips.js"></script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

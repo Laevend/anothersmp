@@ -1,0 +1,844 @@
+/*!
+ * Another SMP guide — site components
+ * ------------------------------------------------------------
+ * Built on mostudio-theme.css (load this after it). Uses the theme's
+ * --ms-* tokens only, so a change to the theme carries through.
+ *
+ *   1. Brand and page frame
+ *   2. Typography inside guide pages
+ *   3. Placeholder values (js/values.js)
+ *   4. Clip slots (js/clips.js)
+ *   5. Minecraft items, slots and recipes
+ *   6. Guide components: facts, callouts, steps, flow, commands
+ *   7. Cooldown simulator
+ *   8. On this page, pager
+ *   9. Meta rotation (js/rotation.js, js/meta.js)
+ */
+
+/* 1. Brand and page frame ------------------------------------------------ */
+/* The wordmark: the Minecraft font (50px, so each of its pixels is 5px), red to grey,
+   with the game's one-pixel shadow */
+.ms-brand.asmp-brand {
+  --ms-fill-image: linear-gradient(100deg, #ff5555 0%, #aaaaaa 100%);
+  font-family: "Minecraft", var(--bs-font-sans-serif);
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  filter: drop-shadow(5px 5px 0 #2a2a2a);
+}
+.asmp-brand-row { display: flex; align-items: center; gap: .875rem; }
+.asmp-brand-row img { width: 3.25rem; height: auto; flex: 0 0 auto; }
+.ms-sidebar-collapsed .asmp-brand-row img { width: 2.5rem; }
+.ms-brand-mini img { width: 2.5rem; height: auto; }
+@media (min-width: 992px) {
+  .ms-sidebar-collapsed .asmp-brand-row > img { display: none; }
+}
+.ms-nav a > img.ms-nav-icon { width: 1.25rem; height: 1.25rem; image-rendering: pixelated; }
+.ms-nav-group {
+  margin: 1.25rem 0 -.25rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: var(--ms-tracking-wide);
+  text-transform: uppercase;
+  color: #555;
+  white-space: nowrap;
+}
+.ms-nav-group:first-child { margin-top: 0; }
+@media (min-width: 992px) { .ms-sidebar-collapsed .ms-nav-group { display: none; } }
+@media (max-width: 991.98px) { .ms-nav-group { display: none; } }
+
+.asmp-page {
+  padding: 4.5rem clamp(1.5rem, 4vw, 4.5rem) 5rem;
+}
+.asmp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 50rem);
+  justify-content: center;
+  gap: 4rem;
+}
+@media (min-width: 1400px) {
+  .asmp-grid { grid-template-columns: minmax(0, 50rem) 15rem; }
+}
+/* Wide pages (the meta rotation's schedule): one centred column, no "On this page" */
+.asmp-grid.asmp-grid-wide { grid-template-columns: minmax(0, 76rem); }
+.asmp-grid.asmp-grid-wide .toc { display: none; }
+
+.asmp-head { margin-bottom: 3.5rem; }
+.asmp-head .ms-title { font-size: clamp(2.5rem, 1.5rem + 2.6vw, 3.75rem); margin-bottom: 1.5rem; }
+.asmp-head .ms-rule { font-size: 1.0625rem; color: var(--ms-text-soft); max-width: 42rem; }
+.asmp-head-icon {
+  width: 4rem; height: 4rem;
+  image-rendering: pixelated;
+  float: right;
+  margin: 0 0 1rem 1.5rem;
+  filter: drop-shadow(0 .5rem 1.5rem rgba(0,0,0,.6));
+}
+
+/* 2. Typography inside guide pages ---------------------------------------- */
+.asmp-prose { color: var(--ms-text); line-height: 1.75; }
+.asmp-prose > section { padding-top: 1rem; margin-bottom: 4rem; scroll-margin-top: 1.5rem; }
+.asmp-prose h2 {
+  font-size: 1.875rem;
+  font-weight: 900;
+  color: var(--ms-white);
+  margin: 0 0 1.25rem;
+  scroll-margin-top: 1.5rem;
+}
+.asmp-prose h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ms-white);
+  margin: 2.25rem 0 .75rem;
+}
+.asmp-prose p { margin-bottom: 1.125rem; }
+.asmp-prose strong { color: var(--ms-text-soft); font-weight: 700; }
+.asmp-prose a:not(.btn) { color: var(--ms-gold); border-bottom: 1px solid rgba(var(--ms-gold-rgb), .35); }
+.asmp-prose a:not(.btn):hover { color: var(--ms-gold-light); border-bottom-color: var(--ms-gold); }
+.asmp-prose ul { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+.asmp-prose ul li { margin-bottom: .4rem; }
+.asmp-prose ul li::marker { color: var(--ms-gold); }
+.asmp-prose kbd {
+  font-family: inherit;
+  font-size: .8125em;
+  font-weight: 700;
+  color: var(--ms-white);
+  background: var(--ms-surface-2);
+  border: 1px solid var(--ms-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 0;
+  padding: .05em .45em;
+}
+.asmp-prose code, .asmp-code {
+  font-size: .875em;
+  color: var(--ms-gold);
+  background: rgba(var(--ms-gold-rgb), .06);
+  padding: .1em .35em;
+}
+.asmp-lede-sm { font-size: .9375rem; }
+
+/* 3. Placeholder values ------------------------------------------------------
+   <span data-v="combat.duration"></span> is filled from js/values.js.
+   While a value is null it shows as a dashed chip with its label. */
+.v { color: var(--ms-white); font-weight: 700; white-space: nowrap; }
+.v-ph {
+  display: inline-block;
+  padding: 0 .4em;
+  font-size: .8125em;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: var(--ms-gold);
+  border: 1px dashed rgba(var(--ms-gold-rgb), .7);
+  background: rgba(var(--ms-gold-rgb), .05);
+  cursor: help;
+  vertical-align: baseline;
+  max-width: 100%;
+}
+.fact .v-ph, .asmp-address .v-ph { white-space: normal; }
+.v-ph::before { content: "\2039"; opacity: .6; margin-right: .2em; }
+.v-ph::after  { content: "\203A"; opacity: .6; margin-left: .2em; }
+
+/* Text that depends on an on/off setting. While unset both versions show, labelled. */
+.cond[hidden] { display: none !important; }
+.cond-unset {
+  position: relative;
+  border: 1px dashed rgba(var(--ms-gold-rgb), .45);
+  padding: 2rem 1.125rem .75rem;
+  margin-bottom: 1rem;
+}
+.cond-unset::before {
+  content: attr(data-cond-label);
+  position: absolute;
+  top: .5rem; left: 1.125rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: var(--ms-tracking-wide);
+  text-transform: uppercase;
+  color: var(--ms-gold);
+}
+span.cond-unset { display: inline; padding: 0 .3em; border-style: dashed; }
+span.cond-unset::before { content: none; }
+.cond-unset > :last-child { margin-bottom: 0; }
+
+.asmp-unset-note {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  margin-top: 3rem;
+  padding: 1rem 1.25rem;
+  font-size: .8125rem;
+  color: var(--ms-text-muted);
+  border: 1px solid var(--ms-line);
+}
+.asmp-unset-note i { color: var(--ms-gold); }
+
+/* Lists from values.js (what is vaulted, enchantment lists) */
+.chip-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.25rem; padding: 0; list-style: none; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .75rem .35rem .45rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--ms-text-soft);
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-line-strong);
+}
+.chip img { width: 1.5rem; height: 1.5rem; image-rendering: pixelated; }
+.chip-empty { color: var(--ms-text-muted); font-style: italic; border-style: dashed; }
+
+/* 4. Clip slots --------------------------------------------------------------
+   <figure class="asmp-clip" data-clip="sleepers-logout"> is filled from
+   js/clips.js with a video, a YouTube embed or a GIF. */
+.asmp-clip { margin: 2rem 0 2.5rem; }
+.asmp-clip-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0a0a0a;
+  border: 1px solid var(--ms-line-strong);
+  overflow: hidden;
+}
+.asmp-clip-frame > video,
+.asmp-clip-frame > iframe,
+.asmp-clip-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.asmp-clip-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.018) 14px 15px),
+    radial-gradient(ellipse at center, #141414 0%, #0a0a0a 75%);
+  border: 1px dashed rgba(var(--ms-gold-rgb), .35);
+  outline: 1px solid #0a0a0a;
+  outline-offset: -6px;
+}
+.asmp-clip-empty .bi {
+  font-size: 2.25rem;
+  color: var(--ms-gold);
+  width: 4.5rem; height: 4.5rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(var(--ms-gold-rgb), .5);
+  border-radius: 50%;
+}
+.asmp-clip-empty .asmp-clip-title { color: var(--ms-white); font-weight: 700; font-size: 1rem; }
+.asmp-clip-empty .asmp-clip-hint { font-size: .8125rem; color: var(--ms-text-muted); max-width: 30rem; }
+.asmp-clip-empty code { font-size: .75rem; }
+.asmp-clip figcaption {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  margin-top: .75rem;
+  font-size: .8125rem;
+  color: var(--ms-text-muted);
+}
+.asmp-clip figcaption::before {
+  content: "";
+  flex: 0 0 1.5rem;
+  height: 2px;
+  background: var(--ms-gold);
+  transform: translateY(-.25em);
+}
+
+/* 5. Minecraft items, slots and recipes ----------------------------------- */
+.mc { image-rendering: pixelated; }
+.mc-inline {
+  width: 1.375em; height: 1.375em;
+  image-rendering: pixelated;
+  vertical-align: -.3em;
+  margin-right: .15em;
+}
+/* An inventory slot: the theme's square, hairline style */
+.mc-slot {
+  position: relative;
+  width: var(--slot, 3.5rem);
+  height: var(--slot, 3.5rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0b0b;
+  border: 1px solid var(--ms-line-strong);
+  box-shadow: inset 0 0 0 1px #000;
+  outline: none;
+}
+.mc-slot img { width: 72%; height: 72%; image-rendering: pixelated; }
+.mc-slot img.mc-block { image-rendering: auto; width: 80%; height: 80%; }
+.mc-slot.has-item:hover,
+.mc-slot.has-item:focus-visible { border-color: var(--ms-gold); background: #121212; z-index: 2; }
+.mc-count {
+  position: absolute;
+  right: .2rem;
+  bottom: .05rem;
+  font-size: .875rem;
+  font-weight: 900;
+  color: var(--ms-white);
+  text-shadow: 1px 1px 0 #3a3a3a;
+  pointer-events: none;
+}
+/* Hover name, like the game's tooltip but in the theme's colours */
+.mc-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + .5rem);
+  z-index: 20;
+  min-width: max-content;
+  max-width: 18rem;
+  padding: .5rem .75rem;
+  font-size: .8125rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  color: var(--ms-text);
+  background: #070707;
+  border: 1px solid var(--ms-gold-muted);
+  box-shadow: 0 .75rem 2rem rgba(0,0,0,.6);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, .25rem);
+  transition: opacity .12s ease, transform .12s ease;
+}
+.mc-tip b { display: block; color: var(--ms-white); font-weight: 700; }
+.mc-tip span { display: block; }
+.mc-slot:hover .mc-tip,
+.mc-slot:focus-visible .mc-tip { opacity: 1; transform: translate(-50%, 0); }
+
+/* Name colours of the custom items, as the game shows them */
+.n-lagoon { background: linear-gradient(90deg, #3ef2d0, #3e9cf2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.n-green  { color: #55ff55 !important; }
+.n-aqua   { color: #55ffff !important; }
+.n-yellow { color: #ffff55 !important; }
+.n-red    { background: linear-gradient(90deg, #ff5a4e, #b3142b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Enchantment glint */
+.glint { position: relative; }
+.glint::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  background: linear-gradient(115deg, transparent 20%, rgba(180,110,255,.55) 40%, transparent 55%, rgba(180,110,255,.4) 75%, transparent 90%);
+  background-size: 300% 300%;
+  -webkit-mask: var(--src) center / contain no-repeat;
+          mask: var(--src) center / contain no-repeat;
+  mix-blend-mode: screen;
+  animation: glint 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes glint { from { background-position: 100% 0; } to { background-position: 0 100%; } }
+@media (prefers-reduced-motion: reduce) { .glint::after { animation: none; } }
+
+/* Recipe card */
+.recipe {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.75rem;
+  margin: 1.5rem 0 2rem;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-line);
+}
+@media (max-width: 767.98px) { .recipe { grid-template-columns: 1fr; } }
+.recipe-craft {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--slot, 3.5rem));
+  gap: 0;
+}
+.recipe-grid .mc-slot { margin: 0 -1px -1px 0; }
+.recipe-arrow {
+  color: var(--ms-gold);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.recipe-result .mc-slot {
+  --slot: 4.5rem;
+  border-color: var(--ms-gold-muted);
+}
+.recipe-station {
+  display: block;
+  margin-top: .5rem;
+  text-align: center;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: var(--ms-tracking-wide);
+  text-transform: uppercase;
+  color: var(--ms-text-muted);
+}
+.recipe-body h3 { margin: 0 0 .5rem !important; font-size: 1.25rem !important; }
+.recipe-body p:last-child { margin-bottom: 0; }
+.recipe-body .ms-eyebrow { margin-bottom: .25rem; }
+.recipe-shapeless {
+  display: inline-block;
+  margin-left: .5rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: var(--ms-tracking);
+  text-transform: uppercase;
+  color: var(--ms-text-muted);
+  border: 1px solid var(--ms-line-strong);
+  padding: .05rem .4rem;
+}
+
+/* Brewing: ingredient over the potion */
+.brew {
+  display: grid;
+  grid-template-columns: var(--slot, 3.5rem);
+  justify-items: center;
+  gap: .5rem;
+}
+.brew .bi { color: var(--ms-text-muted); }
+
+/* Smelting table */
+.smelt-table td, .smelt-table th { vertical-align: middle; }
+.smelt-table .mc-slot { --slot: 2.75rem; margin-right: -1px; }
+.smelt-table .mc-slot .mc-tip { bottom: calc(100% + .35rem); }
+
+/* 6. Guide components ------------------------------------------------------ */
+/* At a glance: hairline tiles with a gold number */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  margin: 0 0 3.5rem;
+  border-top: 1px solid var(--ms-line-strong);
+  border-left: 1px solid var(--ms-line-strong);
+}
+.fact {
+  padding: 1.25rem 1.25rem 1.375rem;
+  border-right: 1px solid var(--ms-line-strong);
+  border-bottom: 1px solid var(--ms-line-strong);
+}
+.fact .ms-eyebrow { font-size: .6875rem; margin-bottom: .625rem; }
+.fact-value { font-size: 1.5rem; font-weight: 900; line-height: 1.15; color: var(--ms-white); }
+.fact-value .v { color: var(--ms-gold); }
+.fact-value .v-ph { font-size: .875rem; }
+.fact-note { margin-top: .375rem; font-size: .8125rem; color: var(--ms-text-muted); }
+
+/* Callouts */
+.callout {
+  display: flex;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  margin: 1.5rem 0 1.75rem;
+  background: var(--ms-surface);
+  border-left: 2px solid var(--ms-gold);
+}
+.callout > .bi { flex: 0 0 auto; color: var(--ms-gold); font-size: 1.125rem; line-height: 1.6; }
+.callout-title { display: block; color: var(--ms-white); font-weight: 700; margin-bottom: .25rem; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout-warn { border-left-color: #e5534b; }
+.callout-warn > .bi { color: #e5534b; }
+
+/* Numbered steps */
+.steps { counter-reset: step; list-style: none; padding: 0 !important; margin: 1.5rem 0 2rem; }
+.steps > li {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 1.5rem 3.75rem;
+  margin: 0 !important;
+}
+.steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: -.15rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ms-gold);
+}
+.steps > li::after {
+  content: "";
+  position: absolute;
+  left: .85rem; top: 1.75rem; bottom: .35rem;
+  width: 1px;
+  background: var(--ms-line-strong);
+}
+.steps > li:last-child::after { display: none; }
+.steps > li > strong:first-child { display: block; color: var(--ms-white); }
+
+/* A horizontal flow: what leads to what */
+.flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 1.75rem 0 2.25rem;
+  border: 1px solid var(--ms-line-strong);
+}
+.flow-step {
+  position: relative;
+  padding: 1.125rem 1.25rem 1.25rem;
+  background: var(--ms-surface);
+}
+.flow-step + .flow-step { border-left: 1px solid var(--ms-line-strong); }
+.flow-step + .flow-step::before {
+  content: "";
+  position: absolute;
+  left: -.4rem; top: 1.4rem;
+  width: .75rem; height: .75rem;
+  background: var(--ms-ink);
+  border-top: 1px solid var(--ms-gold);
+  border-right: 1px solid var(--ms-gold);
+  transform: rotate(45deg);
+}
+.flow-step .ms-eyebrow { color: var(--ms-gold); font-size: .6875rem; margin-bottom: .375rem; }
+.flow-step > b { display: block; color: var(--ms-white); margin-bottom: .25rem; line-height: 1.35; }
+.flow-step > span { display: block; font-size: .8125rem; line-height: 1.55; }
+@media (max-width: 767.98px) {
+  .flow { grid-auto-flow: row; }
+  .flow-step + .flow-step { border-left: 0; border-top: 1px solid var(--ms-line-strong); }
+  .flow-step + .flow-step::before { left: 1.25rem; top: -.4rem; transform: rotate(135deg); }
+}
+
+/* Yes / no table */
+.rules-table { margin: 1rem 0 2rem; }
+.rules-table td:first-child { width: 2.25rem; }
+.rules-table .bi-check-lg { color: #6fd26b; }
+.rules-table .bi-x-lg { color: #e5534b; }
+.rules-table td { color: var(--ms-text); }
+.rules-table td b { color: var(--ms-text-soft); }
+
+/* Commands */
+.cmds { margin: 1rem 0 2rem; }
+.cmds td:first-child { white-space: nowrap; width: 1%; padding-right: 1.5rem; }
+.cmds code { font-size: .8125rem; }
+
+/* Cards on the home page */
+.mech-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--ms-text);
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-line);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.mech-card:hover { color: var(--ms-text); border-color: var(--ms-gold-muted); transform: translateY(-2px); }
+.mech-card img { width: 2.75rem; height: 2.75rem; image-rendering: pixelated; margin-bottom: 1.25rem; }
+.mech-card img.mc-block { image-rendering: auto; }
+.mech-card .ms-eyebrow { font-size: .6875rem; margin-bottom: .25rem; }
+.mech-card h3 { font-size: 1.25rem; font-weight: 900; color: var(--ms-white); margin-bottom: .5rem; }
+.mech-card p { font-size: .875rem; margin-bottom: 1.25rem; }
+.mech-card .more { margin-top: auto; font-size: .6875rem; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; color: var(--ms-gold); }
+
+/* Home hero: the logo across the full width, the introduction centred below it */
+.asmp-hero { border-bottom: 1px solid var(--ms-line); }
+.asmp-hero-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  height: clamp(18rem, 46vh, 32rem);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(var(--ms-gold-rgb), .09) 0%, transparent 55%),
+    repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.012) 22px 23px),
+    #0a0a0a;
+  border-bottom: 1px solid var(--ms-line);
+}
+.asmp-hero-media img {
+  height: 78%;
+  width: auto;
+  max-width: 80%;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 2rem 3rem rgba(0,0,0,.8));
+}
+.asmp-hero-body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 4rem;
+}
+.asmp-home { max-width: 76rem; margin: 0 auto; }
+.asmp-address {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.75rem;
+  font-size: .8125rem;
+  color: var(--ms-text-muted);
+}
+.asmp-address .v, .asmp-address .v-ph { font-size: 1rem; }
+
+/* 7. Cooldown simulator ---------------------------------------------------- */
+.sim {
+  margin: 1.75rem 0 2.5rem;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-line);
+}
+.sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.125rem 1.25rem;
+  border-bottom: 1px solid var(--ms-line);
+}
+.sim-head .ms-eyebrow { margin: 0; }
+.sim-tabs .btn { --bs-btn-padding-x: .75rem; }
+.sim-body { padding: 1.25rem; }
+.sim-now { display: flex; align-items: baseline; gap: .75rem; margin-bottom: 1rem; }
+.sim-now-value { font-size: 2.5rem; font-weight: 900; line-height: 1; color: var(--ms-gold); font-variant-numeric: tabular-nums; }
+.sim-now-label { font-size: .8125rem; color: var(--ms-text-muted); }
+.sim-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 9rem;
+  padding: 0 0 .25rem;
+  border-bottom: 1px solid var(--ms-line-strong);
+  overflow-x: auto;
+}
+.sim-bar {
+  flex: 0 0 1.375rem;
+  position: relative;
+  background: var(--ms-gold);
+  min-height: 2px;
+  transition: height .25s ease;
+}
+.sim-bar.wait { background: transparent; border: 1px dashed var(--ms-line-strong); border-bottom: 0; flex-basis: .5rem; }
+.sim-bar.capped { background: #e5534b; }
+.sim-bar:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + .35rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: .2rem .45rem;
+  font-size: .75rem;
+  color: var(--ms-white);
+  background: #070707;
+  border: 1px solid var(--ms-gold-muted);
+}
+.sim-axis { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--ms-text-muted); margin-top: .35rem; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.sim-log { margin-top: 1rem; font-size: .8125rem; color: var(--ms-text-muted); min-height: 1.5em; }
+.sim-note { padding: .875rem 1.25rem; font-size: .75rem; color: var(--ms-text-muted); border-top: 1px solid var(--ms-line); }
+
+/* 8. On this page, pager ------------------------------------------------- */
+.toc {
+  position: sticky;
+  top: 4.5rem;
+  align-self: start;
+  display: none;
+}
+@media (min-width: 1400px) { .toc { display: block; } }
+.toc .ms-eyebrow { margin-bottom: 1rem; }
+.toc ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--ms-line-strong); }
+.toc a {
+  display: block;
+  margin-left: -1px;
+  padding: .35rem 0 .35rem 1rem;
+  font-size: .8125rem;
+  color: var(--ms-text-muted);
+  border-left: 1px solid transparent;
+}
+.toc a:hover { color: var(--ms-white); }
+.toc a.active { color: var(--ms-gold); border-left-color: var(--ms-gold); }
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4rem;
+  border: 1px solid var(--ms-line-strong);
+}
+.pager a { display: block; padding: 1.25rem 1.5rem; color: var(--ms-text-soft); }
+.pager a:hover { color: var(--ms-white); background: var(--ms-surface); }
+.pager a + a, .pager span + a { border-left: 1px solid var(--ms-line-strong); text-align: right; }
+.pager .ms-eyebrow { font-size: .6875rem; margin-bottom: .25rem; }
+.pager b { font-size: 1.125rem; font-weight: 900; }
+
+/* Inline text that depends on a setting, while unset: "on: … off: …" */
+span.cond-unset[data-if]::before,
+span.cond-unset[data-unless]::before {
+  content: "on:";
+  display: inline;
+  position: static;
+  margin-right: .3em;
+  font-size: .625rem;
+  font-weight: 700;
+  letter-spacing: var(--ms-tracking);
+  text-transform: uppercase;
+  color: var(--ms-gold);
+  vertical-align: .15em;
+}
+span.cond-unset[data-unless]::before { content: "off:"; }
+.rules-table td:first-child span.cond-unset::before,
+.fact span.cond-unset::before { content: none; }
+.fact span.cond-unset { display: inline-block; margin: 0 .25rem .25rem 0; font-size: 1rem; }
+.asmp-prose ul.chip-list { padding-left: 0; }
+.asmp-prose a.mech-card { color: var(--ms-text); border-bottom: 1px solid var(--ms-line); }
+.asmp-prose a.mech-card:hover { color: var(--ms-text); border-color: var(--ms-gold-muted); }
+.asmp-prose .mech-card h3 { margin-top: 0; }
+
+/* 9. Meta rotation ------------------------------------------------------ */
+.rot-U { background: #2c6e46; color: #eaf6ee; }
+.rot-C { background: #9a6d1c; color: #fff4dc; }
+.rot-B, .rot-X { background: #25262b; color: #74767e; }
+.rot-O { background: #285e85; color: #e4f1fb; }
+
+.rot-now {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  background: var(--ms-surface);
+  border-left: 2px solid var(--ms-gold);
+}
+.rot-now .ms-eyebrow { margin-bottom: .5rem; color: var(--ms-gold); }
+.rot-now-title { font-size: 1.75rem; font-weight: 900; line-height: 1.2; color: var(--ms-white); }
+.rot-now-line { margin-top: .375rem; color: var(--ms-text-soft); }
+
+.rot-week {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ms-line-strong);
+}
+@media (max-width: 991.98px) { .rot-week { grid-template-columns: 1fr; } }
+.rot-week-col { padding: 1.25rem 1.25rem .5rem; }
+.rot-week-col + .rot-week-col { border-left: 1px solid var(--ms-line-strong); }
+@media (max-width: 991.98px) { .rot-week-col + .rot-week-col { border-left: 0; border-top: 1px solid var(--ms-line-strong); } }
+.rot-week-head { display: flex; align-items: center; gap: .625rem; color: var(--ms-white); font-size: 1.0625rem; }
+.rot-week-note { margin: .25rem 0 .75rem; font-size: .8125rem; color: var(--ms-text-muted); }
+.rot-week .chip { font-size: .75rem; }
+.chip-changed { border-color: var(--ms-gold-muted); }
+.chip-changed::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ms-gold); margin-left: .125rem; }
+.rot-swatch { display: inline-block; flex: 0 0 auto; width: .875rem; height: .875rem; vertical-align: -.1em; }
+.rot-icon { width: 1.5rem; height: 1.5rem; image-rendering: pixelated; flex: 0 0 auto; }
+
+.rot-changes { margin-top: 1.5rem; padding: 1.125rem 1.25rem; background: var(--ms-surface); }
+.rot-changes .ms-eyebrow { margin-bottom: .625rem; }
+.rot-changes ul { list-style: none; padding: 0 !important; margin: 0; columns: 2 18rem; column-gap: 2rem; }
+.rot-changes li { display: flex; align-items: center; gap: .5rem; margin: 0 0 .375rem !important; font-size: .875rem; break-inside: avoid; }
+.rot-changes li b { color: var(--ms-white); margin-right: .125rem; }
+.rot-word { padding: 0 .375rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+.rot-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.25rem 0 1.5rem; font-size: .8125rem; color: var(--ms-text-muted); }
+.rot-legend > span { display: inline-flex; align-items: center; gap: .5rem; }
+.rot-legend b { color: var(--ms-text-soft); }
+
+.rot-scroll { overflow-x: auto; margin: 0 -.25rem 2rem; padding-bottom: .5rem; }
+.rot-table { width: 100%; min-width: 56rem; border-collapse: separate; border-spacing: 4px; }
+.rot-table th, .rot-table td { padding: 0; vertical-align: middle; }
+.rot-corner { width: 16rem; }
+.rot-head { position: relative; padding: 1.25rem .5rem .875rem !important; text-align: center; border-top: 2px solid transparent; }
+.rot-head-week { display: block; font-size: 1.0625rem; font-weight: 900; color: var(--ms-white); }
+.rot-head-name { display: block; font-size: .75rem; color: var(--ms-text-soft); }
+.rot-head-date { display: block; margin-top: .25rem; font-size: .6875rem; color: var(--ms-text-muted); }
+.rot-head.is-now { background: rgba(var(--ms-gold-rgb), .1); border-top-color: var(--ms-gold); }
+.rot-head.is-now .rot-head-week { color: var(--ms-gold); }
+.rot-now-tag {
+  position: absolute; top: .35rem; left: 50%; transform: translateX(-50%);
+  font-size: .5625rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; color: var(--ms-gold);
+}
+.rot-group th {
+  padding: 1.25rem .25rem .375rem !important;
+  font-size: .6875rem; font-weight: 700; letter-spacing: var(--ms-tracking-wide); text-transform: uppercase; color: var(--ms-text-muted);
+}
+.rot-item { padding: .25rem .25rem !important; font-weight: 500; color: var(--ms-white); white-space: nowrap; }
+.rot-item-in { display: flex; align-items: center; gap: .625rem; }
+/* On narrow screens the names stay put while the weeks scroll */
+@media (max-width: 991.98px) {
+  .rot-corner { width: auto; }
+  .rot-table th.rot-item, .rot-table th.rot-corner { position: sticky; left: 0; z-index: 1; background: var(--ms-ink); padding-right: .75rem !important; }
+  .rot-item-in { font-size: .8125rem; white-space: normal; min-width: 8.5rem; }
+  .rot-group th { position: sticky; left: 0; }
+}
+.rot-table td.is-now { background: rgba(var(--ms-gold-rgb), .1); padding: 3px; }
+.rot-table td.is-other .rot-pill { opacity: .55; }
+.rot-table tr:hover td.is-other .rot-pill { opacity: .85; }
+.rot-pill {
+  position: relative;
+  display: block;
+  padding: .5rem .25rem;
+  text-align: center;
+  font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.rot-dot { position: absolute; top: 4px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.rot-dot-legend { position: static; display: inline-block; width: 7px; height: 7px; }
+.rot-callout-U { border-left-color: #3fa267; } .rot-callout-U > .bi { color: #3fa267; }
+.rot-callout-C { border-left-color: #c78f2a; } .rot-callout-C > .bi { color: #c78f2a; }
+.rot-callout-B { border-left-color: #74767e; } .rot-callout-B > .bi { color: #74767e; }
+
+/* 10. The Minecraft font in headings ---------------------------------------
+   Its pixels are 1/10 of the font size, so sizes are multiples of 10px to keep
+   every pixel whole. The shadow is the game's: one pixel down and right, in a
+   quarter of the text's colour. */
+@font-face { font-family: "Minecraft"; src: url("../fonts/minecraft-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Minecraft"; src: url("../fonts/minecraft-bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Minecraft"; src: url("../fonts/minecraft-italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Minecraft"; src: url("../fonts/minecraft-bold-italic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+
+h1, h2, h3, h4, h5, h6, .ms-title {
+  font-family: "Minecraft", var(--bs-font-sans-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-shadow: .1em .1em 0 #3f3f3f;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+.asmp-head .ms-title, .asmp-home h1.ms-title, h1.ms-title { font-size: 40px; }
+.ms-title { font-size: 30px; }
+.asmp-prose h2 { font-size: 30px; font-weight: 400; }
+.asmp-prose h3, .mech-card h3, .recipe-body h3 { font-size: 20px !important; font-weight: 400; }
+@media (min-width: 992px) {
+  .asmp-head .ms-title, h1.ms-title { font-size: 60px; }
+  .ms-title { font-size: 40px; }
+}
+
+/* 11. The game's own tooltip ----------------------------------------------
+   Its sprites (img/ui, from the game) drawn as nine-slices at 2px a pixel, as
+   the game draws them: the background 9 pixels and the frame 10 pixels round
+   the text, with 3 pixels of padding. Lines are 10 pixels apart, with 2 more
+   under the item's name. */
+.mc-slot { flex-shrink: 0; }
+.mc-slot img { flex-shrink: 0; }
+.mc-tip.mc-tip-vanilla {
+  left: calc(100% + 1.25rem);
+  bottom: auto;
+  top: 0;
+  min-width: max-content;
+  max-width: none;
+  padding: 6px;
+  font-family: "Minecraft", monospace;
+  font-size: 20px;
+  line-height: 20px;
+  white-space: pre;
+  color: #fff;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: translateX(.25rem);
+  -webkit-font-smoothing: none;
+}
+.mc-slot:hover .mc-tip.mc-tip-vanilla,
+.mc-slot:focus-visible .mc-tip.mc-tip-vanilla { transform: none; }
+.mc-tip-vanilla::before,
+.mc-tip-vanilla::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-style: solid;
+  border-color: transparent;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.mc-tip-vanilla::before { border-width: 18px; border-image: url("../img/ui/tooltip-background.png") 9 fill / 18px stretch; }
+.mc-tip-vanilla::after  { border-width: 20px; border-image: url("../img/ui/tooltip-frame.png") 10 fill / 20px stretch; }
+.mc-tip-vanilla .mc-line { display: block; height: 20px; }
+.mc-tip-vanilla .mc-line:first-child { margin-bottom: 4px; }
+.mc-tip-vanilla .mc-line span { display: inline; }

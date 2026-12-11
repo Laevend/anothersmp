@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everything else — Another SMP</title>
+  <meta name="description" content="Smaller changes to the game: where you spawn, what you drop when you die, how enchanting works, and limits on the hardest-hitting weapons.">
+  <link rel="icon" type="image/png" href="img/logo-512.png">
+  <link rel="apple-touch-icon" href="img/logo-512.png">
+  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/mostudio-theme.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="ms-layout">
+
+  <aside class="ms-sidebar" id="ms-sidebar">
+    <div class="ms-sidebar-head">
+      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+        <img src="img/logo-512.png" alt="">
+        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
+      </a>
+      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
+              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
+        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="ms-nav" aria-label="Main">
+<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
+<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
+<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
+<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
+<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
+<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
+<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
+<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
+<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
+<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
+<a href="misc.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
+    </nav>
+
+    <div class="ms-sidebar-footer">
+      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </aside>
+
+  <main class="ms-main">
+    <div class="asmp-page">
+      <div class="asmp-grid">
+        <article>
+          <header class="asmp-head">
+            <img src="img/items/enchanted_book.png" class="asmp-head-icon mc" alt="" loading="lazy">
+            <span class="ms-eyebrow">AnotherSMPMisc &middot; The world</span>
+            <h1 class="ms-title">Everything else</h1>
+            <p class="ms-rule">Smaller changes to the game: where you spawn, what you drop when you die, how enchanting works, and limits on the hardest-hitting weapons.</p>
+          </header>
+          
+          <div class="asmp-prose">
+<section id="random-spawn">
+<h2>Random spawn</h2>
+
+<div data-if="random_respawn.enabled">
+<p>When you join for the first time, and whenever you respawn without a bed or anchor to go to, you appear at a <strong>random spot</strong> within <span data-v="random_respawn.radius"></span> of the world&rsquo;s spawn point, always on safe, solid ground. This spreads new players out instead of piling everyone onto one spot.</p>
+</div>
+<div data-unless="random_respawn.enabled"><p>New players, and players respawning without a bed or anchor, appear at the world&rsquo;s spawn point.</p></div>
+
+</section>
+<section id="ender-chest">
+<h2>Ender chests drop on death</h2>
+
+<div data-if="ender_chest.drop_on_death">
+<p><img src="img/items/ender_chest.png" class="mc-inline mc-block" alt="" loading="lazy"> When you die, <strong>everything in your ender chest drops</strong> where you died, along with the rest of your items, and your ender chest is left empty. Anyone can pick it up.</p>
+<div data-if="sleepers.drop_ender_chest_on_death"><p>The same happens when your <a href="sleepers.html#killing">sleeper</a> is killed while you are logged out.</p></div>
+<div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><span class="callout-title">Your ender chest is not safe</span><p>Your ender chest is not a safe place for valuables. Shulker boxes inside it drop too, with everything in them. Keep what you cannot afford to lose in your base.</p></div></div>
+</div>
+<div data-unless="ender_chest.drop_on_death"><p><img src="img/items/ender_chest.png" class="mc-inline mc-block" alt="" loading="lazy"> Your ender chest is kept when you die, as normal.</p></div>
+<figure class="asmp-clip" data-clip="misc-ender-chest">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Ender chest drops</span>
+      <span class="asmp-clip-hint">Fill an ender chest, die, and show its contents spilling out with the rest of the player&rsquo;s items.</span>
+      <code>misc-ender-chest</code>
+    </div>
+  </div>
+  <figcaption>Ender chest drops</figcaption>
+</figure>
+
+</section>
+<section id="enchanting">
+<h2>Enchanting changes</h2>
+
+<p>The enchanting table and librarian villagers work a little differently:</p>
+<h3>Always the highest level</h3>
+<p>These always come out at their <strong>highest level</strong> from a level 30 enchant, or when a villager starts selling them:</p>
+<ul data-list="enchantments.make_max_level" data-empty="None"></ul>
+<h3>Capped</h3>
+<p>These never go above the level shown, whatever you roll:</p>
+<ul data-list="enchantments.cap_level" data-empty="None"></ul>
+<h3>Re-rolled</h3>
+<p>These are considered unwanted. If the table or a villager would give you one, it tries to swap it for a different enchantment:</p>
+<ul data-list="enchantments.undesired" data-empty="None"></ul>
+<h3>Bonus enchantments</h3>
+<p>A level 30 enchant has a <span data-v="enchantments.additional_chance"></span> chance of adding one of these on top:</p>
+<ul data-list="enchantments.additional" data-empty="None"></ul>
+<h3>Removed from the game</h3>
+<p>These enchantments do not exist on Another SMP. They are never offered or found, and are taken off any item that has one (a book left with nothing on it becomes a plain book):</p>
+<ul data-list="enchantments.removed" data-empty="None"></ul>
+<p>Also new: <a href="tracking.html#decapitate">Decapitate</a>, and two craftable books, <a href="recipes.html#crafting">Book of Souls and Stealth 100</a>.</p>
+
+</section>
+<section id="damage-caps">
+<h2>Mace and spear damage caps</h2>
+
+<p>Some weapons can hit extremely hard. To keep fights fair, their damage against <strong>other players</strong> can be capped. Mobs are not affected.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Weapon</th><th>Most damage in one hit on a player</th></tr></thead><tbody>
+<tr><td><img src="img/items/mace.png" class="mc-inline mc" alt="" loading="lazy"> Mace</td><td><span data-if="mace_damage.enabled"><span data-v="mace_damage.damage_cap"></span></span><span data-unless="mace_damage.enabled">No cap</span></td></tr>
+<tr><td><img src="img/items/iron_spear.png" class="mc-inline mc" alt="" loading="lazy"> Spear</td><td><span data-if="spear_damage.enabled"><span data-v="spear_damage.damage_cap"></span></span><span data-unless="spear_damage.enabled">No cap</span></td></tr>
+</tbody></table></div>
+<p>The cap stops a single hit from taking more than that much health. It does not save someone who already has less health than the cap: the hit can still finish them off.</p>
+<figure class="asmp-clip" data-clip="misc-mace-cap">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: The mace damage cap</span>
+      <span class="asmp-clip-hint">A full-height mace smash on a player, showing the damage stopping at the cap.</span>
+      <code>misc-mace-cap</code>
+    </div>
+  </div>
+  <figcaption>The mace damage cap</figcaption>
+</figure>
+
+</section>
+<section id="more">
+<h2>Elsewhere in this guide</h2>
+<ul><li><img src="img/items/golden_apple.png" class="mc-inline mc" alt="" loading="lazy"> Golden apples are crafted two at a time: <a href="recipes.html">Recipes</a>.</li><li><img src="img/items/netherite_scrap.png" class="mc-inline mc" alt="" loading="lazy"> Armour smelts back down into its materials: <a href="recipes.html#smelting">Recipes</a>.</li><li><img src="img/items/ancient_debris.png" class="mc-inline mc-block" alt="" loading="lazy"> Ancient debris drops 1 to 3: <a href="recipes.html#debris">Recipes</a>.</li><li><img src="img/items/totem_of_undying.png" class="mc-inline mc" alt="" loading="lazy"> Totems of undying have a cooldown: <a href="combat.html#totems">Combat</a>.</li></ul>
+</section>
+
+          </div>
+          <nav class="pager" aria-label="Pages"><a href="tracking.html"><span class="ms-eyebrow">Previous</span><b>Tracking</b></a></nav>
+        </article>
+        <aside class="toc" aria-label="On this page">
+          <span class="ms-eyebrow">On this page</span>
+          <ol></ol>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/mostudio.js"></script>
+<script src="js/values.js"></script>
+<script src="js/clips.js"></script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

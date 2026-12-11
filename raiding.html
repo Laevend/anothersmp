@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raiding — Another SMP</title>
+  <meta name="description" content="Raids are how teams fight over bases. Break into an enemy claim while they are online, and tear down their Chunk Protectors.">
+  <link rel="icon" type="image/png" href="img/logo-512.png">
+  <link rel="apple-touch-icon" href="img/logo-512.png">
+  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/mostudio-theme.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="ms-layout">
+
+  <aside class="ms-sidebar" id="ms-sidebar">
+    <div class="ms-sidebar-head">
+      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+        <img src="img/logo-512.png" alt="">
+        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
+      </a>
+      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
+              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
+        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="ms-nav" aria-label="Main">
+<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
+<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
+<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
+<a href="raiding.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
+<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
+<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
+<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
+<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
+<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
+<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
+<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
+    </nav>
+
+    <div class="ms-sidebar-footer">
+      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </aside>
+
+  <main class="ms-main">
+    <div class="asmp-page">
+      <div class="asmp-grid">
+        <article>
+          <header class="asmp-head">
+            <img src="img/items/tnt.png" class="asmp-head-icon mc-block" alt="" loading="lazy">
+            <span class="ms-eyebrow">Fort &middot; Bases</span>
+            <h1 class="ms-title">Raiding</h1>
+            <p class="ms-rule">Raids are how teams fight over bases. Break into an enemy claim while they are online, and tear down their Chunk Protectors.</p>
+          </header>
+          <div class="facts"><div class="fact"><span class="ms-eyebrow">Raid timer</span><div class="fact-value"><span data-v="fort.raids.max_time"></span></div><div class="fact-note">Refilled by breaking blocks</div></div><div class="fact"><span class="ms-eyebrow">Raid protection</span><div class="fact-value"><span data-v="fort.raids.protection.max_duration"></span></div><div class="fact-note">At most</div></div><div class="fact"><span class="ms-eyebrow">Starting a raid costs</span><div class="fact-value"><span data-v="fort.raids.protection.start_raid_penalty"></span></div><div class="fact-note">Of your own protection</div></div><div class="fact"><span class="ms-eyebrow">Offline raiding</span><div class="fact-value"><span data-if="fort.raids.can_raid_offline">Allowed</span><span data-unless="fort.raids.can_raid_offline">Not allowed</span></div></div></div>
+          <div class="asmp-prose">
+<section id="overview">
+<h2>How a raid works</h2>
+
+<p>A <strong>raid</strong> is when one team breaks into another team&rsquo;s claim. While a claim is being raided, its protection is lifted for the raiders: they can break their way in (slowly) and, most importantly, <strong>break Chunk Protectors</strong> to take the land apart.</p>
+<div class="flow"><div class="flow-step"><span class="ms-eyebrow">Step 1</span><b>Be in a team</b><span>Only team members can raid.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 2</span><b>Find a target</b><span>Another team&rsquo;s claim, with someone online and no raid protection.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 3</span><b>Break a block</b><span>The first block you break in their claim starts the raid.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 4</span><b>Keep breaking</b><span>A timer counts down from <span data-v="fort.raids.max_time"></span>. Breaking their blocks fills it up again.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 5</span><b>Raid ends</b><span>When the timer runs out, the raid is over.</span></div></div>
+<figure class="asmp-clip" data-clip="raid-start">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Starting a raid</span>
+      <span class="asmp-clip-hint">Break the first block in an enemy claim, show the raid starting, the boss bar appearing and the raider&rsquo;s name turning red.</span>
+      <code>raid-start</code>
+    </div>
+  </div>
+  <figcaption>Starting a raid</figcaption>
+</figure>
+
+</section>
+<section id="when">
+<h2>When a claim can be raided</h2>
+
+<div class="table-responsive"><table class="table rules-table"><tbody>
+<tr><td><i class="bi bi-check-lg"></i></td><td><b>You are in a team.</b> Players in no team cannot raid.</td></tr>
+<tr><td><span data-if="fort.raids.can_raid_offline"><i class="bi bi-dash-lg"></i></span><span data-unless="fort.raids.can_raid_offline"><i class="bi bi-check-lg"></i></span></td><td><span data-if="fort.raids.can_raid_offline"><b>Their team can be offline.</b> Claims can be raided even when none of their team are online.</span><span data-unless="fort.raids.can_raid_offline"><b>At least one of their team is online.</b> You cannot raid a claim while its whole team is offline. You are told none of them are online.</span></td></tr>
+<tr><td><i class="bi bi-check-lg"></i></td><td><b>They have no raid protection left</b> (see <a href="#protection">raid protection</a>).</td></tr>
+</tbody></table></div>
+<p>Once a raid has started it keeps going <strong>even if every member of the raided team logs out</strong>. Logging off to escape a raid does not work.</p>
+
+</section>
+<section id="starting">
+<h2>Starting a raid</h2>
+
+<p>Breaking any block in the other team&rsquo;s claim starts the raid.</p>
+<div data-unless="fort.raids.instant_breakable_block_can_start_raid"><p>Blocks that break instantly (torches, flowers, crops) do <strong>not</strong> start a raid. You can only break them once a raid has started.</p></div>
+<div data-if="fort.raids.instant_breakable_block_can_start_raid"><p>Any block counts, even ones that break instantly like torches, flowers and crops.</p></div>
+<div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><span class="callout-title">Raiding has a price</span><p>Starting a raid costs <strong>your own team</strong> <span data-v="fort.raids.protection.start_raid_penalty"></span> of raid protection. Attacking leaves you open to a counter-attack.</p></div></div>
+
+</section>
+<section id="during">
+<h2>During a raid</h2>
+
+<p>A <strong>boss bar</strong> at the top of the screen shows the raid&rsquo;s time left, counting down from <span data-v="fort.raids.max_time"></span>.</p>
+<ul><li><strong>Breaking a block fills the timer back up</strong>: any block the raided team had before the raid started, or one of their Chunk Protectors. Blocks placed <em>during</em> the raid do not count.</li><li>When the timer reaches zero, the raid ends.</li><li>Raiders&rsquo; names turn <span style="color:#ff5555">red</span> and they <strong>glow</strong>, so defenders can see who is attacking.</li><li><strong>Anyone can place blocks</strong> in the raided claim, for both sides to pillar up, wall off or block tunnels. Blocks placed during the raid break at normal speed.</li><li>Nobody on either team can leave their team, and neither team can place new Chunk Protectors, until the raid is over.</li><li><span data-if="fort.raids.protectors_glow_when_raided_logs_out">If a member of the raided team <strong>logs out</strong> during the raid, every one of their team&rsquo;s Chunk Protectors <strong>glows red through walls</strong> for everyone until the raid ends.</span></li></ul>
+<figure class="asmp-clip" data-clip="raid-bossbar">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: The raid timer</span>
+      <span class="asmp-clip-hint">Show the boss bar counting down, then a raider breaking a block and the bar filling up again.</span>
+      <code>raid-bossbar</code>
+    </div>
+  </div>
+  <figcaption>The raid timer</figcaption>
+</figure>
+
+</section>
+<section id="protectors">
+<h2>Breaking Chunk Protectors</h2>
+
+<p>The real goal of a raid. <strong>Breaking a Chunk Protector unclaims its chunk</strong>: from then on that chunk is wilderness, and anything in it (chests included) is unprotected, raid or no raid. Breaking one also fills the raid timer up.</p>
+<div class="callout"><i class="bi bi-shield" aria-hidden="true"></i><div><span class="callout-title">Defending</span><p>Hide your protectors well, deep and behind strong blocks. Raiders who find them can take your base apart chunk by chunk.</p></div></div>
+
+</section>
+<section id="break-speed">
+<h2>Breaking blocks as a raider</h2>
+
+<p>In a claim you are raiding, blocks do <strong>not</strong> break at their normal speed. Each block takes a set time, chosen by the server, so a base is a real obstacle and stronger blocks hold out longer.</p>
+<ul><li>The time can depend on the <strong>block</strong> and on the <strong>tool</strong> you hold. Using the right tool for a block (a pickaxe on stone, an axe on wood) is usually much faster than the wrong one or your bare hand.</li><li>A block with no time set <strong>cannot be broken</strong> by raiders at all.</li><li>Blocks placed during the raid, and blocks in an expired or unclaimed chunk, break at normal speed.</li><li>Members of the team always break their own blocks at normal speed.</li></ul>
+<figure class="asmp-clip" data-clip="raid-break-speed">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Breaking blocks in a raid</span>
+      <span class="asmp-clip-hint">Mine the same block inside and outside a raided claim to show the difference, and a stronger block taking longer.</span>
+      <code>raid-break-speed</code>
+    </div>
+  </div>
+  <figcaption>Breaking blocks in a raid</figcaption>
+</figure>
+
+</section>
+<section id="protection">
+<h2>Raid protection</h2>
+
+<div data-if="fort.raids.protection.enabled">
+<p><strong>Raid protection</strong> is a shield your team builds up while you are <em>away</em>, and spends while you are <em>playing</em>. While your team has any left, your claim <strong>cannot be raided</strong>.</p>
+<div class="row g-4 mb-3">
+<div class="col-md-6"><h3 class="mt-0">Earning it</h3><p>While <strong>your whole team is offline</strong>, every second adds <span data-v="fort.raids.protection.earn_rate_per_second"></span> of protection, up to <span data-v="fort.raids.protection.max_duration"></span>.</p></div>
+<div class="col-md-6"><h3 class="mt-0">Spending it</h3><p>While <strong>any member is online</strong>, every second takes away <span data-v="fort.raids.protection.lose_rate_per_second"></span><span data-if="fort.raids.protection.lose_rate_multiplier_per_player">, <strong>times the number of members online</strong></span>.</p></div>
+</div>
+<p>So when your team logs in after a break, you have a little time to get ready before you can be raided. It only works while <span data-v="fort.raids.protection.max_players_enabled_for"></span> or fewer of your team are online.</p>
+<h3>Losing it early</h3>
+<p>Picking fights burns your protection:</p>
+<div class="table-responsive"><table class="table"><tbody>
+<tr><td><img src="img/items/iron_axe.png" class="mc-inline mc" alt="" loading="lazy"> Hitting another player</td><td class="text-end">&minus; <span data-v="fort.raids.protection.hitting_penalty"></span></td></tr>
+<tr><td><img src="img/items/player_head.png" class="mc-inline mc-block" alt="" loading="lazy"> Killing another player</td><td class="text-end">&minus; <span data-v="fort.raids.protection.killing_penalty"></span></td></tr>
+<tr><td><img src="img/items/tnt.png" class="mc-inline mc-block" alt="" loading="lazy"> Starting a raid</td><td class="text-end">&minus; <span data-v="fort.raids.protection.start_raid_penalty"></span></td></tr>
+</tbody></table></div>
+<p>A raider trying a protected claim is told it is raid protected, and nothing breaks.</p>
+</div>
+<div data-unless="fort.raids.protection.enabled"><p>Raid protection is turned off on this server: claims can be raided whenever the rules above allow.</p></div>
+
+</section>
+<section id="pearl-glitching">
+<h2>Pearl glitching</h2>
+
+<p><strong>Pearl glitching</strong> is a trick where you throw an ender pearl at a wall, a window or a fence so that you land partly <em>inside</em> it, and then slip through into a base you could not otherwise enter.</p>
+<div data-if="pearl_glitch.enabled">
+<p>On Another SMP it is blocked in other teams&rsquo; claims. When your pearl lands, the server checks how far your body would end up inside the blocks around you. If it is too far, you are <strong>moved back along the pearl&rsquo;s flight</strong> to the last spot where you fit. If there is no such spot, the teleport is cancelled.</p>
+<p>Pearls still work normally everywhere else: in your own claim, in the wilderness, and for throwing yourself into an enemy claim over a wall.</p>
+</div>
+<div data-unless="pearl_glitch.enabled"><p>Pearl glitch prevention is <strong>off</strong> on this server at the moment: pearls land where the game puts them.</p></div>
+<figure class="asmp-clip" data-clip="raid-pearl-glitch">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Pearl glitching blocked</span>
+      <span class="asmp-clip-hint">Throw a pearl at a glass wall of an enemy claim and show the thrower being placed back outside the glass instead of inside it.</span>
+      <code>raid-pearl-glitch</code>
+    </div>
+  </div>
+  <figcaption>Pearl glitching blocked</figcaption>
+</figure>
+
+</section>
+
+          </div>
+          <nav class="pager" aria-label="Pages"><a href="claims.html"><span class="ms-eyebrow">Previous</span><b>Claims</b></a><a href="combat.html"><span class="ms-eyebrow">Next</span><b>Combat</b></a></nav>
+        </article>
+        <aside class="toc" aria-label="On this page">
+          <span class="ms-eyebrow">On this page</span>
+          <ol></ol>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/mostudio.js"></script>
+<script src="js/values.js"></script>
+<script src="js/clips.js"></script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

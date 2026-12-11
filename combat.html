@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combat — Another SMP</title>
+  <meta name="description" content="Fights are tracked. Hitting a player puts you both in combat, which changes what you can do until the fight is over.">
+  <link rel="icon" type="image/png" href="img/logo-512.png">
+  <link rel="apple-touch-icon" href="img/logo-512.png">
+  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/mostudio-theme.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="ms-layout">
+
+  <aside class="ms-sidebar" id="ms-sidebar">
+    <div class="ms-sidebar-head">
+      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+        <img src="img/logo-512.png" alt="">
+        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
+      </a>
+      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
+              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
+        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="ms-nav" aria-label="Main">
+<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
+<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
+<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
+<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
+<span class="ms-nav-group">Fighting</span><a href="combat.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
+<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
+<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
+<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
+<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
+<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
+<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
+    </nav>
+
+    <div class="ms-sidebar-footer">
+      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </aside>
+
+  <main class="ms-main">
+    <div class="asmp-page">
+      <div class="asmp-grid">
+        <article>
+          <header class="asmp-head">
+            <img src="img/items/netherite_sword.png" class="asmp-head-icon mc" alt="" loading="lazy">
+            <span class="ms-eyebrow">CombatLib &middot; Fighting</span>
+            <h1 class="ms-title">Combat</h1>
+            <p class="ms-rule">Fights are tracked. Hitting a player puts you both in combat, which changes what you can do until the fight is over.</p>
+          </header>
+          <div class="facts"><div class="fact"><span class="ms-eyebrow">Combat lasts</span><div class="fact-value"><span data-v="combat.duration"></span></div><div class="fact-note">After the last hit</div></div><div class="fact"><span class="ms-eyebrow">Totem cooldown</span><div class="fact-value"><span data-if="totem.cooldown_enabled"><span data-v="totem.cooldown"></span></span><span data-unless="totem.cooldown_enabled">None</span></div><div class="fact-note">In combat or not</div></div><div class="fact"><span class="ms-eyebrow">PvP grace period</span><div class="fact-value"><span data-v="grace_period.minutes"></span></div><div class="fact-note">When the admins start one</div></div></div>
+          <div class="asmp-prose">
+<section id="grace">
+<h2>PvP grace period</h2>
+
+<p><img src="img/items/poppy.png" class="mc-inline mc" alt="" loading="lazy"> When the admins start a <strong>grace period</strong> (at the start of the season, for example), <strong>players cannot hurt each other</strong> for <span data-v="grace_period.minutes"></span>. A boss bar at the top of your screen counts down the time left, and when it runs out, PvP is on.</p>
+<p>During it, nothing a player does can hurt another player or their <a href="sleepers.html">sleeper</a>: not hits, arrows or tridents, not TNT or fire they set, not harmful potions, not their pets, not lava they placed. Mobs, falling and anything else still hurt you as normal, and helpful potions (like healing a teammate) still work.</p>
+<figure class="asmp-clip" data-clip="combat-grace">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: The grace period</span>
+      <span class="asmp-clip-hint">The grace period boss bar counting down, a player hitting another and doing no damage, then the bar running out.</span>
+      <code>combat-grace</code>
+    </div>
+  </div>
+  <figcaption>The grace period</figcaption>
+</figure>
+
+</section>
+<section id="tag">
+<h2>Being in combat</h2>
+
+<p>The moment you hit another player, or they hit you, <strong>you are both in combat</strong> for <span data-v="combat.duration"></span>. Every new hit starts the countdown again, so a fight keeps you in combat until it has been quiet for <span data-v="combat.duration"></span>. Dying also ends it.</p>
+<p>Being in combat matters because:</p>
+<ul><li><img src="img/items/ender_pearl.png" class="mc-inline mc" alt="" loading="lazy"> Your <strong>ender pearl and riptide cooldowns</strong> grow the longer the fight goes on (see <a href="cooldowns.html">Cooldowns</a>).</li><li><img src="img/items/barrier.png" class="mc-inline mc" alt="" loading="lazy"> Some things are <strong>not allowed</strong> in combat (see <a href="#restrictions">below</a>).</li><li><img src="img/items/player_head.png" class="mc-inline mc-block" alt="" loading="lazy"> <strong>Logging out</strong> in combat is punished (see <a href="#logging-out">Logging out in combat</a>).</li></ul>
+<p><strong>Teammates never put each other in combat.</strong> Only hits between players on different teams (or in no team) count.</p>
+<figure class="asmp-clip" data-clip="combat-tag">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Getting into combat</span>
+      <span class="asmp-clip-hint">Hit another player and show both of you entering combat, then the timer running out after the fight stops.</span>
+      <code>combat-tag</code>
+    </div>
+  </div>
+  <figcaption>Getting into combat</figcaption>
+</figure>
+
+</section>
+<section id="restrictions">
+<h2>What you can and can't do in combat</h2>
+
+<p>These are the server&rsquo;s rules for players who are in combat. Outside of combat, all of them work as normal.</p>
+<div class="table-responsive"><table class="table rules-table"><thead><tr><th></th><th>While in combat</th><th class="text-end">Rule</th></tr></thead><tbody>
+<tr><td><span data-if="restrictions.exploding_beds_in_combat"><i class="bi bi-check-lg" title="Allowed"></i></span><span data-unless="restrictions.exploding_beds_in_combat"><i class="bi bi-x-lg" title="Not allowed"></i></span></td><td><img src="img/items/obsidian.png" class="mc-inline mc-block" alt="" loading="lazy"> <b>Bed bombing</b>: using beds in the Nether or the End, where they explode</td><td class="text-end text-nowrap"><span data-if="restrictions.exploding_beds_in_combat"><b>Allowed</b></span><span data-unless="restrictions.exploding_beds_in_combat"><b>Not allowed</b></span></td></tr>
+<tr><td><span data-if="restrictions.exploding_respawn_anchors_in_combat"><i class="bi bi-check-lg" title="Allowed"></i></span><span data-unless="restrictions.exploding_respawn_anchors_in_combat"><i class="bi bi-x-lg" title="Not allowed"></i></span></td><td><img src="img/items/respawn_anchor.png" class="mc-inline mc-block" alt="" loading="lazy"> <b>Anchor bombing</b>: using a charged anchor outside the Nether (charging one is always fine)</td><td class="text-end text-nowrap"><span data-if="restrictions.exploding_respawn_anchors_in_combat"><b>Allowed</b></span><span data-unless="restrictions.exploding_respawn_anchors_in_combat"><b>Not allowed</b></span></td></tr>
+<tr><td><span data-if="restrictions.mace_starts_combat"><i class="bi bi-check-lg" title="Allowed"></i></span><span data-unless="restrictions.mace_starts_combat"><i class="bi bi-x-lg" title="Not allowed"></i></span></td><td><img src="img/items/mace.png" class="mc-inline mc" alt="" loading="lazy"> <b>Starting a fight with a mace</b>. If not allowed, a mace hit only works on a player you are already fighting</td><td class="text-end text-nowrap"><span data-if="restrictions.mace_starts_combat"><b>Allowed</b></span><span data-unless="restrictions.mace_starts_combat"><b>Not allowed</b></span></td></tr>
+<tr><td><span data-if="restrictions.spear_starts_combat"><i class="bi bi-check-lg" title="Allowed"></i></span><span data-unless="restrictions.spear_starts_combat"><i class="bi bi-x-lg" title="Not allowed"></i></span></td><td><img src="img/items/iron_spear.png" class="mc-inline mc" alt="" loading="lazy"> <b>Starting a fight with a spear</b>. If not allowed, a spear hit only works on a player you are already fighting</td><td class="text-end text-nowrap"><span data-if="restrictions.spear_starts_combat"><b>Allowed</b></span><span data-unless="restrictions.spear_starts_combat"><b>Not allowed</b></span></td></tr>
+<tr><td><span data-if="restrictions.mending_in_combat"><i class="bi bi-check-lg" title="Allowed"></i></span><span data-unless="restrictions.mending_in_combat"><i class="bi bi-x-lg" title="Not allowed"></i></span></td><td><img src="img/items/experience_bottle.png" class="mc-inline mc" alt="" loading="lazy"> <b>Mending</b> repairing your gear. If not allowed, you still get the experience, it just repairs nothing until combat ends</td><td class="text-end text-nowrap"><span data-if="restrictions.mending_in_combat"><b>Allowed</b></span><span data-unless="restrictions.mending_in_combat"><b>Not allowed</b></span></td></tr>
+</tbody></table></div>
+<p>Mace and spear hits on players may also be capped: see <a href="misc.html#damage-caps">damage caps</a>.</p>
+
+</section>
+<section id="totems">
+<h2>Totems of undying</h2>
+
+<div data-if="totem.cooldown_enabled">
+<p><img src="img/items/totem_of_undying.png" class="mc-inline mc" alt="" loading="lazy"> A totem of undying can only save you <strong>once every <span data-v="totem.cooldown"></span></strong>, whether you are in combat or not.</p>
+<ul><li>After a totem saves you, any totem you hold <strong>does nothing</strong> until the cooldown is over. You die as if you held none, and the totem drops with the rest of your items.</li><li>While it cools down, totems show the game&rsquo;s <strong>grey cooldown sweep</strong> in your hotbar, so you can see it at a glance. If one fails to save you, you are told how long was left.</li><li>The cooldown is <strong>yours</strong>: logging out, dying or a server restart does not reset it. Your <a href="sleepers.html">sleeper</a> follows it too.</li></ul>
+<div class="callout"><i class="bi bi-info-circle" aria-hidden="true"></i><div><p>Totems are part of the <a href="meta.html">meta rotation</a>: in some weeks they are collect only, and cannot save you at all.</p></div></div>
+</div>
+<div data-unless="totem.cooldown_enabled"><p><img src="img/items/totem_of_undying.png" class="mc-inline mc" alt="" loading="lazy"> Totems of undying work as normal: there is no cooldown between them.</p></div>
+<figure class="asmp-clip" data-clip="combat-totem">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: The totem cooldown</span>
+      <span class="asmp-clip-hint">A totem saving a player, the grey sweep on the next totem in their hotbar, then a second deadly hit where the totem does nothing.</span>
+      <code>combat-totem</code>
+    </div>
+  </div>
+  <figcaption>The totem cooldown</figcaption>
+</figure>
+
+</section>
+<section id="techniques">
+<h2>Shield stunning and attribute swapping</h2>
+
+<h3>Shield stunning</h3>
+<p><img src="img/items/netherite_axe.png" class="mc-inline mc" alt="" loading="lazy"> Hitting a raised shield with an <strong>axe</strong> knocks it down for 5 seconds.</p>
+<div data-if="shield_stun.enabled">
+<p><strong>Shield stunning is on.</strong> The hit a shield blocks gives its holder no protection afterwards, so you can follow it up straight away: swap to your sword or mace and hit again, and the hit lands with <strong>full damage and knockback</strong> before they can react. With a mace hit from a fall, this is called a <strong>stun-slam</strong>.</p>
+<div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><p>Holding a shield up against someone with an axe is risky: one axe hit leaves you open to a full hit straight after.</p></div></div>
+</div>
+<div data-unless="shield_stun.enabled">
+<p>Shield stunning is off: as in vanilla, for half a second after your shield blocks a hit, the next hit does little or nothing and gives no knockback.</p>
+</div>
+<h3>Attribute swapping</h3>
+<p><img src="img/items/mace.png" class="mc-inline mc" alt="" loading="lazy"> <strong>Attribute swapping is enabled.</strong> If you switch to a different item in your hotbar at the moment your hit lands, the hit uses the attack you charged up with one item, but the damage, enchantments and effects of the item you switched to. It is what makes <strong>breach swapping</strong> (a charged sword hit with a Breach mace&rsquo;s armour piercing), stun-slams and swapping from a sword to an axe to break a shield possible.</p>
+<figure class="asmp-clip" data-clip="combat-stun">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Shield stunning</span>
+      <span class="asmp-clip-hint">Knock a raised shield down with an axe, swap to a sword or mace and land a full hit straight away.</span>
+      <code>combat-stun</code>
+    </div>
+  </div>
+  <figcaption>Shield stunning</figcaption>
+</figure>
+
+</section>
+<section id="logging-out">
+<h2>Logging out in combat</h2>
+
+<p>Logging out to escape a fight is called <strong>combat logging</strong>. On Another SMP it never saves you: your character stays behind as a <a href="sleepers.html">sleeper</a> that your opponent can still kill and loot.</p>
+<div data-if="combat_log.kill">
+<div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><span class="callout-title">Combat loggers die</span><p>If you log out while in combat, <strong>you are killed on the spot</strong>, by the player you were fighting. Your items drop where you logged out, and you leave no sleeper.</p></div></div>
+</div>
+<div data-unless="combat_log.kill">
+<p>Your sleeper stays where you logged out, with everything you were carrying.</p>
+</div>
+<div data-if="combat_log.sleeper_glows"><p>The sleeper of a combat logger <strong>glows</strong>, so it can be seen through walls, until you log back in.</p></div>
+<div data-if="combat_log.announce"><p>Everyone is told in chat that you logged out in combat, <strong>where</strong> you did it, who you were fighting and what they last hit you with.</p></div>
+<figure class="asmp-clip" data-clip="combat-logout">
+  <div class="asmp-clip-frame">
+    <div class="asmp-clip-empty">
+      <i class="bi bi-film" aria-hidden="true"></i>
+      <span class="asmp-clip-title">Clip: Combat logging</span>
+      <span class="asmp-clip-hint">Log out in the middle of a fight and show what happens to the player who left.</span>
+      <code>combat-logout</code>
+    </div>
+  </div>
+  <figcaption>Combat logging</figcaption>
+</figure>
+
+</section>
+
+          </div>
+          <nav class="pager" aria-label="Pages"><a href="raiding.html"><span class="ms-eyebrow">Previous</span><b>Raiding</b></a><a href="cooldowns.html"><span class="ms-eyebrow">Next</span><b>Cooldowns</b></a></nav>
+        </article>
+        <aside class="toc" aria-label="On this page">
+          <span class="ms-eyebrow">On this page</span>
+          <ol></ol>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/mostudio.js"></script>
+<script src="js/values.js"></script>
+<script src="js/clips.js"></script>
+<script src="js/site.js"></script>
+
+</body>
+</html>
