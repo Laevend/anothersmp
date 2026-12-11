@@ -1,106 +1,376 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Another SMP</title>
-  <meta name="description" content="The player’s guide to Another SMP: teams, claims, raiding, combat, sleepers and more, explained from the beginning.">
-  <link rel="icon" type="image/png" href="img/logo-512.png">
-  <link rel="apple-touch-icon" href="img/logo-512.png">
-  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/mostudio-theme.css">
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Another SMP</title>
+        <meta
+            name="description"
+            content="The player’s guide to Another SMP: teams, claims, raiding, combat, sleepers and more, explained from the beginning."
+        />
+        <link rel="icon" type="image/png" href="img/logo-512.png" />
+        <link rel="apple-touch-icon" href="img/logo-512.png" />
+        <script>
+            try {
+                localStorage.getItem("ms-sidebar-collapsed") === "1" &&
+                    document.documentElement.classList.add("ms-sidebar-collapsed");
+            } catch (e) {}
+        </script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="css/mostudio-theme.css" />
+        <link rel="stylesheet" href="css/site.css" />
+    </head>
+    <body>
+        <div class="ms-layout">
+            <aside class="ms-sidebar" id="ms-sidebar">
+                <div class="ms-sidebar-head">
+                    <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+                        <img src="img/logo-512.png" alt="" />
+                        <span class="ms-brand asmp-brand text-fill-image"
+                            ><span class="ms-brand-full">Another<br />SMP</span
+                            ><span class="ms-brand-mini"><img src="img/logo-512.png" alt="" /></span
+                        ></span>
+                    </a>
+                    <button
+                        class="ms-sidebar-toggle"
+                        type="button"
+                        data-ms-toggle="sidebar"
+                        aria-controls="ms-sidebar"
+                        aria-expanded="true"
+                        aria-label="Collapse navigation"
+                    >
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div class="ms-layout">
+                <nav class="ms-nav" aria-label="Main">
+                    <a href="index.html" class="active" aria-current="page"
+                        ><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a
+                    >
+                    <span class="ms-nav-group">Bases</span
+                    ><a href="teams.html"
+                        ><img class="ms-nav-icon" src="img/items/name_tag.png" alt="" /><span class="ms-nav-label"
+                            >Teams</span
+                        ></a
+                    >
+                    <a href="claims.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/reinforced_deepslate.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Claims</span></a
+                    >
+                    <a href="raiding.html"
+                        ><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering: auto" /><span
+                            class="ms-nav-label"
+                            >Raiding</span
+                        ></a
+                    >
+                    <span class="ms-nav-group">Fighting</span
+                    ><a href="combat.html"
+                        ><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt="" /><span
+                            class="ms-nav-label"
+                            >Combat</span
+                        ></a
+                    >
+                    <a href="cooldowns.html"
+                        ><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt="" /><span class="ms-nav-label"
+                            >Cooldowns</span
+                        ></a
+                    >
+                    <a href="sleepers.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/player_head.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Sleepers</span></a
+                    >
+                    <span class="ms-nav-group">The world</span
+                    ><a href="meta.html"
+                        ><img class="ms-nav-icon" src="img/items/barrier.png" alt="" /><span class="ms-nav-label"
+                            >Meta rotation</span
+                        ></a
+                    >
+                    <a href="recipes.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/crafting_table.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Recipes</span></a
+                    >
+                    <a href="tracking.html"
+                        ><img class="ms-nav-icon" src="img/items/compass.png" alt="" /><span class="ms-nav-label"
+                            >Tracking</span
+                        ></a
+                    >
+                    <a href="misc.html"
+                        ><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt="" /><span class="ms-nav-label"
+                            >Everything else</span
+                        ></a
+                    >
+                </nav>
 
-  <aside class="ms-sidebar" id="ms-sidebar">
-    <div class="ms-sidebar-head">
-      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
-        <img src="img/logo-512.png" alt="">
-        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
-      </a>
-      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
-              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
-        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-      </button>
-    </div>
+                <div class="ms-sidebar-footer">
+                    <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+                    <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+                    <p class="mb-0 small">
+                        &copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated
+                        with Mojang or Microsoft.
+                    </p>
+                </div>
+            </aside>
 
-    <nav class="ms-nav" aria-label="Main">
-<a href="index.html" class="active" aria-current="page"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
-<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
-<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
-<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
-<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
-<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
-<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
-<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
-<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
-<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
-<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
-    </nav>
+            <main class="ms-main">
+                <section class="asmp-hero">
+                    <figure class="asmp-hero-media ms-edge">
+                        <img src="img/logo-512.png" alt="Another SMP logo" class="mc" />
+                    </figure>
+                    <div class="asmp-hero-body">
+                        <span class="ms-eyebrow">The player&rsquo;s guide</span>
+                        <h1 class="ms-title">Another SMP</h1>
+                        <p class="ms-rule">
+                            A survival server with teams, raidable bases and fair fights. This guide explains every
+                            custom mechanic on the server from the very beginning, so you can jump in without knowing
+                            anything.
+                        </p>
+                        <div class="asmp-address">
+                            <i class="bi bi-hdd-network text-gold"></i><span data-v="server.address"></span
+                            ><span>&middot;</span><span data-v="server.version"></span>
+                        </div>
+                        <div><a href="#start" class="btn btn-ms">Start here</a></div>
+                    </div>
+                </section>
 
-    <div class="ms-sidebar-footer">
-      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
-      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
-      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
-    </div>
-  </aside>
+                <div class="asmp-page border-top border-line">
+                    <div class="asmp-prose asmp-home">
+                        <section id="start">
+                            <span class="ms-eyebrow">New here?</span>
+                            <h2 class="ms-title">Your first hour</h2>
+                            <div class="row g-5">
+                                <div class="col-xl-6">
+                                    <ol class="steps">
+                                        <li>
+                                            <strong>Join the server</strong>
+                                            <p>
+                                                Connect to <span data-v="server.address"></span>. You start at a random
+                                                spot near spawn.
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Make or join a team</strong>
+                                            <p>
+                                                Type <code>/team create "Your Team"</code>, or ask a team owner to
+                                                invite you. A team of one is fine. <a href="teams.html">Teams</a>
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Claim your base</strong>
+                                            <p>
+                                                Craft a
+                                                <img
+                                                    src="img/items/reinforced_deepslate.png"
+                                                    class="mc-inline mc-block"
+                                                    alt=""
+                                                    loading="lazy"
+                                                />
+                                                Chunk Protector (iron and deepslate) and place it where you want to
+                                                live. <a href="claims.html">Claims</a>
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Set a respawn location</strong>
+                                            <p>
+                                                Sleep in a bed or set a respawn anchor. It is added to your respawn menu
+                                                for when you die.
+                                                <a href="sleepers.html#respawn-menu">The respawn menu</a>
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Know the rules of a fight</strong>
+                                            <p>
+                                                Fights are tracked, logging out does not save you, and pearls slow down
+                                                in long fights. <a href="combat.html">Combat</a>
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Check this week&rsquo;s rotation</strong>
+                                            <p>
+                                                Some items are collect only or banned each week. See what is allowed
+                                                now, and what is coming. <a href="meta.html">Meta rotation</a>
+                                            </p>
+                                        </li>
+                                    </ol>
+                                </div>
+                                <div class="col-xl-6">
+                                    <figure class="asmp-clip" data-clip="home-intro">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: Welcome to Another SMP</span>
+                                                <span class="asmp-clip-hint"
+                                                    >A short tour of the server: a base, a team, a raid and a fight.
+                                                    Good for a trailer.</span
+                                                >
+                                                <code>home-intro</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Welcome to Another SMP</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </section>
 
-  <main class="ms-main">
-    <section class="asmp-hero">
-      <figure class="asmp-hero-media ms-edge">
-        <img src="img/logo-512.png" alt="Another SMP logo" class="mc">
-      </figure>
-      <div class="asmp-hero-body">
-        <span class="ms-eyebrow">The player&rsquo;s guide</span>
-        <h1 class="ms-title">Another SMP</h1>
-        <p class="ms-rule">A survival server with teams, raidable bases and fair fights. This guide explains every custom mechanic on the server from the very beginning, so you can jump in without knowing anything.</p>
-        <div class="asmp-address"><i class="bi bi-hdd-network text-gold"></i><span data-v="server.address"></span><span>&middot;</span><span data-v="server.version"></span></div>
-        <div><a href="#start" class="btn btn-ms">Start here</a></div>
-      </div>
-    </section>
+                        <section id="mechanics">
+                            <span class="ms-eyebrow">The mechanics</span>
+                            <h2 class="ms-title">What makes Another SMP different</h2>
+                            <div class="row g-4">
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="teams.html"
+                                        ><img src="img/items/name_tag.png" class="mc" alt="" loading="lazy" /><span
+                                            class="ms-eyebrow"
+                                            >Fort</span
+                                        >
+                                        <h3>Teams</h3>
+                                        <p>
+                                            Make or join a team of up to a few players. Everything about bases is done
+                                            together.
+                                        </p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="claims.html"
+                                        ><img
+                                            src="img/items/reinforced_deepslate.png"
+                                            class="mc-block"
+                                            alt=""
+                                            loading="lazy"
+                                        /><span class="ms-eyebrow">Fort</span>
+                                        <h3>Claims</h3>
+                                        <p>Protect your base one chunk at a time with Chunk Protectors.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="raiding.html"
+                                        ><img src="img/items/tnt.png" class="mc-block" alt="" loading="lazy" /><span
+                                            class="ms-eyebrow"
+                                            >Fort</span
+                                        >
+                                        <h3>Raiding</h3>
+                                        <p>Break into other teams&rsquo; bases, and defend your own.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="combat.html"
+                                        ><img
+                                            src="img/items/netherite_sword.png"
+                                            class="mc"
+                                            alt=""
+                                            loading="lazy"
+                                        /><span class="ms-eyebrow">CombatLib</span>
+                                        <h3>Combat</h3>
+                                        <p>
+                                            How fights are tracked, the PvP grace period, the totem cooldown, shield
+                                            stunning, logging out in a fight, and what you can&rsquo;t do mid-fight.
+                                        </p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="cooldowns.html"
+                                        ><img src="img/items/ender_pearl.png" class="mc" alt="" loading="lazy" /><span
+                                            class="ms-eyebrow"
+                                            >ExpoCool</span
+                                        >
+                                        <h3>Cooldowns</h3>
+                                        <p>Pearls and riptide slow down the more you use them in a fight.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="sleepers.html"
+                                        ><img
+                                            src="img/items/player_head.png"
+                                            class="mc-block"
+                                            alt=""
+                                            loading="lazy"
+                                        /><span class="ms-eyebrow">Sleepers</span>
+                                        <h3>Sleepers</h3>
+                                        <p>Logging out leaves your body behind. Plus the respawn menu.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="meta.html"
+                                        ><img src="img/items/barrier.png" class="mc" alt="" loading="lazy" /><span
+                                            class="ms-eyebrow"
+                                            >LavsVault</span
+                                        >
+                                        <h3>Meta rotation</h3>
+                                        <p>Each week some items are usable, some collect only, and some banned.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="recipes.html"
+                                        ><img
+                                            src="img/items/crafting_table.png"
+                                            class="mc-block"
+                                            alt=""
+                                            loading="lazy"
+                                        /><span class="ms-eyebrow">AnotherSMPMisc</span>
+                                        <h3>Recipes</h3>
+                                        <p>Chunk Protectors, Tracking Compasses, enchanted books, potions and more.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="tracking.html"
+                                        ><img src="img/items/compass.png" class="mc" alt="" loading="lazy" /><span
+                                            class="ms-eyebrow"
+                                            >AnotherSMPMisc</span
+                                        >
+                                        <h3>Tracking</h3>
+                                        <p>Find the nearest player, or hunt one down with their head.</p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                                <div class="col-md-6 col-xxl-4">
+                                    <a class="mech-card" href="misc.html"
+                                        ><img
+                                            src="img/items/enchanted_book.png"
+                                            class="mc"
+                                            alt=""
+                                            loading="lazy"
+                                        /><span class="ms-eyebrow">AnotherSMPMisc</span>
+                                        <h3>Everything else</h3>
+                                        <p>
+                                            Random spawn, ender chests dropping on death, enchanting changes and weapon
+                                            damage caps.
+                                        </p>
+                                        <span class="more">Read more</span></a
+                                    >
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
 
-    <div class="asmp-page border-top border-line">
-      <div class="asmp-prose asmp-home">
-        <section id="start">
-          <span class="ms-eyebrow">New here?</span>
-          <h2 class="ms-title">Your first hour</h2>
-          <div class="row g-5">
-            <div class="col-xl-6"><ol class="steps"><li><strong>Join the server</strong><p>Connect to <span data-v="server.address"></span>. You start at a random spot near spawn.</p></li><li><strong>Make or join a team</strong><p>Type <code>/team create "Your Team"</code>, or ask a team owner to invite you. A team of one is fine. <a href="teams.html">Teams</a></p></li><li><strong>Claim your base</strong><p>Craft a <img src="img/items/reinforced_deepslate.png" class="mc-inline mc-block" alt="" loading="lazy"> Chunk Protector (iron and deepslate) and place it where you want to live. <a href="claims.html">Claims</a></p></li><li><strong>Set a respawn location</strong><p>Sleep in a bed or set a respawn anchor. It is added to your respawn menu for when you die. <a href="sleepers.html#respawn-menu">The respawn menu</a></p></li><li><strong>Know the rules of a fight</strong><p>Fights are tracked, logging out does not save you, and pearls slow down in long fights. <a href="combat.html">Combat</a></p></li><li><strong>Check this week&rsquo;s rotation</strong><p>Some items are collect only or banned each week. See what is allowed now, and what is coming. <a href="meta.html">Meta rotation</a></p></li></ol></div>
-            <div class="col-xl-6"><figure class="asmp-clip" data-clip="home-intro">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Welcome to Another SMP</span>
-      <span class="asmp-clip-hint">A short tour of the server: a base, a team, a raid and a fight. Good for a trailer.</span>
-      <code>home-intro</code>
-    </div>
-  </div>
-  <figcaption>Welcome to Another SMP</figcaption>
-</figure></div>
-          </div>
-        </section>
-
-        <section id="mechanics">
-          <span class="ms-eyebrow">The mechanics</span>
-          <h2 class="ms-title">What makes Another SMP different</h2>
-          <div class="row g-4"><div class="col-md-6 col-xxl-4"><a class="mech-card" href="teams.html"><img src="img/items/name_tag.png" class="mc" alt="" loading="lazy"><span class="ms-eyebrow">Fort</span><h3>Teams</h3><p>Make or join a team of up to a few players. Everything about bases is done together.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="claims.html"><img src="img/items/reinforced_deepslate.png" class="mc-block" alt="" loading="lazy"><span class="ms-eyebrow">Fort</span><h3>Claims</h3><p>Protect your base one chunk at a time with Chunk Protectors.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="raiding.html"><img src="img/items/tnt.png" class="mc-block" alt="" loading="lazy"><span class="ms-eyebrow">Fort</span><h3>Raiding</h3><p>Break into other teams&rsquo; bases, and defend your own.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="combat.html"><img src="img/items/netherite_sword.png" class="mc" alt="" loading="lazy"><span class="ms-eyebrow">CombatLib</span><h3>Combat</h3><p>How fights are tracked, the PvP grace period, the totem cooldown, shield stunning, logging out in a fight, and what you can&rsquo;t do mid-fight.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="cooldowns.html"><img src="img/items/ender_pearl.png" class="mc" alt="" loading="lazy"><span class="ms-eyebrow">ExpoCool</span><h3>Cooldowns</h3><p>Pearls and riptide slow down the more you use them in a fight.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="sleepers.html"><img src="img/items/player_head.png" class="mc-block" alt="" loading="lazy"><span class="ms-eyebrow">Sleepers</span><h3>Sleepers</h3><p>Logging out leaves your body behind. Plus the respawn menu.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="meta.html"><img src="img/items/barrier.png" class="mc" alt="" loading="lazy"><span class="ms-eyebrow">LavsVault</span><h3>Meta rotation</h3><p>Each week some items are usable, some collect only, and some banned.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="recipes.html"><img src="img/items/crafting_table.png" class="mc-block" alt="" loading="lazy"><span class="ms-eyebrow">AnotherSMPMisc</span><h3>Recipes</h3><p>Chunk Protectors, Tracking Compasses, enchanted books, potions and more.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="tracking.html"><img src="img/items/compass.png" class="mc" alt="" loading="lazy"><span class="ms-eyebrow">AnotherSMPMisc</span><h3>Tracking</h3><p>Find the nearest player, or hunt one down with their head.</p><span class="more">Read more</span></a></div><div class="col-md-6 col-xxl-4"><a class="mech-card" href="misc.html"><img src="img/items/enchanted_book.png" class="mc" alt="" loading="lazy"><span class="ms-eyebrow">AnotherSMPMisc</span><h3>Everything else</h3><p>Random spawn, ender chests dropping on death, enchanting changes and weapon damage caps.</p><span class="more">Read more</span></a></div></div>
-        </section>
-
-      </div>
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/mostudio.js"></script>
-<script src="js/values.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/site.js"></script>
-
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/mostudio.js"></script>
+        <script src="js/values.js"></script>
+        <script src="js/clips.js"></script>
+        <script src="js/site.js"></script>
+    </body>
 </html>

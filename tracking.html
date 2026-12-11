@@ -1,155 +1,461 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Player tracking — Another SMP</title>
-  <meta name="description" content="Craft a Tracking Compass to find the nearest player. Feed it someone’s head and it hunts them down.">
-  <link rel="icon" type="image/png" href="img/logo-512.png">
-  <link rel="apple-touch-icon" href="img/logo-512.png">
-  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/mostudio-theme.css">
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Player tracking — Another SMP</title>
+        <meta
+            name="description"
+            content="Craft a Tracking Compass to find the nearest player. Feed it someone’s head and it hunts them down."
+        />
+        <link rel="icon" type="image/png" href="img/logo-512.png" />
+        <link rel="apple-touch-icon" href="img/logo-512.png" />
+        <script>
+            try {
+                localStorage.getItem("ms-sidebar-collapsed") === "1" &&
+                    document.documentElement.classList.add("ms-sidebar-collapsed");
+            } catch (e) {}
+        </script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="css/mostudio-theme.css" />
+        <link rel="stylesheet" href="css/site.css" />
+    </head>
+    <body>
+        <div class="ms-layout">
+            <aside class="ms-sidebar" id="ms-sidebar">
+                <div class="ms-sidebar-head">
+                    <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+                        <img src="img/logo-512.png" alt="" />
+                        <span class="ms-brand asmp-brand text-fill-image"
+                            ><span class="ms-brand-full">Another<br />SMP</span
+                            ><span class="ms-brand-mini"><img src="img/logo-512.png" alt="" /></span
+                        ></span>
+                    </a>
+                    <button
+                        class="ms-sidebar-toggle"
+                        type="button"
+                        data-ms-toggle="sidebar"
+                        aria-controls="ms-sidebar"
+                        aria-expanded="true"
+                        aria-label="Collapse navigation"
+                    >
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div class="ms-layout">
+                <nav class="ms-nav" aria-label="Main">
+                    <a href="index.html"
+                        ><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a
+                    >
+                    <span class="ms-nav-group">Bases</span
+                    ><a href="teams.html"
+                        ><img class="ms-nav-icon" src="img/items/name_tag.png" alt="" /><span class="ms-nav-label"
+                            >Teams</span
+                        ></a
+                    >
+                    <a href="claims.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/reinforced_deepslate.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Claims</span></a
+                    >
+                    <a href="raiding.html"
+                        ><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering: auto" /><span
+                            class="ms-nav-label"
+                            >Raiding</span
+                        ></a
+                    >
+                    <span class="ms-nav-group">Fighting</span
+                    ><a href="combat.html"
+                        ><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt="" /><span
+                            class="ms-nav-label"
+                            >Combat</span
+                        ></a
+                    >
+                    <a href="cooldowns.html"
+                        ><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt="" /><span class="ms-nav-label"
+                            >Cooldowns</span
+                        ></a
+                    >
+                    <a href="sleepers.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/player_head.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Sleepers</span></a
+                    >
+                    <span class="ms-nav-group">The world</span
+                    ><a href="meta.html"
+                        ><img class="ms-nav-icon" src="img/items/barrier.png" alt="" /><span class="ms-nav-label"
+                            >Meta rotation</span
+                        ></a
+                    >
+                    <a href="recipes.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/crafting_table.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Recipes</span></a
+                    >
+                    <a href="tracking.html" class="active" aria-current="page"
+                        ><img class="ms-nav-icon" src="img/items/compass.png" alt="" /><span class="ms-nav-label"
+                            >Tracking</span
+                        ></a
+                    >
+                    <a href="misc.html"
+                        ><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt="" /><span class="ms-nav-label"
+                            >Everything else</span
+                        ></a
+                    >
+                </nav>
 
-  <aside class="ms-sidebar" id="ms-sidebar">
-    <div class="ms-sidebar-head">
-      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
-        <img src="img/logo-512.png" alt="">
-        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
-      </a>
-      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
-              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
-        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-      </button>
-    </div>
+                <div class="ms-sidebar-footer">
+                    <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+                    <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+                    <p class="mb-0 small">
+                        &copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated
+                        with Mojang or Microsoft.
+                    </p>
+                </div>
+            </aside>
 
-    <nav class="ms-nav" aria-label="Main">
-<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
-<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
-<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
-<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
-<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
-<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
-<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
-<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
-<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
-<a href="tracking.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
-<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
-    </nav>
+            <main class="ms-main">
+                <div class="asmp-page">
+                    <div class="asmp-grid">
+                        <article>
+                            <header class="asmp-head">
+                                <img src="img/items/compass.png" class="asmp-head-icon mc" alt="" loading="lazy" />
+                                <span class="ms-eyebrow">AnotherSMPMisc &middot; The world</span>
+                                <h1 class="ms-title">Player tracking</h1>
+                                <p class="ms-rule">
+                                    Craft a Tracking Compass to find the nearest player. Feed it someone&rsquo;s head
+                                    and it hunts them down.
+                                </p>
+                            </header>
+                            <div class="facts">
+                                <div class="fact">
+                                    <span class="ms-eyebrow">A hunt lasts</span>
+                                    <div class="fact-value">5 minutes</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Updates</span>
+                                    <div class="fact-value">Twice a second</div>
+                                </div>
+                            </div>
+                            <div class="asmp-prose">
+                                <section id="compass">
+                                    <h2>The Tracking Compass</h2>
 
-    <div class="ms-sidebar-footer">
-      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
-      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
-      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
-    </div>
-  </aside>
+                                    <div class="recipe">
+                                        <div class="recipe-craft">
+                                            <div>
+                                                <div class="recipe-grid">
+                                                    <span class="mc-slot"></span
+                                                    ><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"
+                                                        ><img
+                                                            src="img/items/diamond.png"
+                                                            class="mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        /><span class="mc-tip" role="tooltip"
+                                                            ><b class="">Diamond</b></span
+                                                        ></span
+                                                    ><span class="mc-slot"></span
+                                                    ><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"
+                                                        ><img
+                                                            src="img/items/diamond.png"
+                                                            class="mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        /><span class="mc-tip" role="tooltip"
+                                                            ><b class="">Diamond</b></span
+                                                        ></span
+                                                    ><span class="mc-slot has-item" tabindex="0" aria-label="Redstone"
+                                                        ><img
+                                                            src="img/items/redstone.png"
+                                                            class="mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        /><span class="mc-tip" role="tooltip"
+                                                            ><b class="">Redstone</b></span
+                                                        ></span
+                                                    ><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"
+                                                        ><img
+                                                            src="img/items/diamond.png"
+                                                            class="mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        /><span class="mc-tip" role="tooltip"
+                                                            ><b class="">Diamond</b></span
+                                                        ></span
+                                                    ><span class="mc-slot"></span
+                                                    ><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"
+                                                        ><img
+                                                            src="img/items/diamond.png"
+                                                            class="mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        /><span class="mc-tip" role="tooltip"
+                                                            ><b class="">Diamond</b></span
+                                                        ></span
+                                                    ><span class="mc-slot"></span>
+                                                </div>
+                                                <span class="recipe-station">Crafting table</span>
+                                            </div>
+                                            <i class="bi bi-arrow-right recipe-arrow" aria-hidden="true"></i>
+                                            <div class="recipe-result">
+                                                <span
+                                                    class="mc-slot has-item"
+                                                    tabindex="0"
+                                                    aria-label="Tracking Compass"
+                                                    ><img
+                                                        src="img/items/compass.png"
+                                                        class="mc"
+                                                        alt=""
+                                                        loading="lazy"
+                                                    /><span class="mc-tip" role="tooltip"
+                                                        ><b class="n-lagoon">Tracking Compass</b
+                                                        ><span>Points to the nearest player.</span
+                                                        ><span>Right-click to hunt a player with their head</span></span
+                                                    ></span
+                                                >
+                                            </div>
+                                        </div>
+                                        <div class="recipe-body">
+                                            <span class="ms-eyebrow">Crafting</span>
+                                            <h3>Tracking Compass</h3>
+                                            <p>Four diamonds around a redstone dust.</p>
+                                            <p>Each compass keeps its own hunt, so they do not stack.</p>
+                                        </div>
+                                    </div>
+                                    <p>
+                                        A Tracking Compass <strong>points to the nearest player</strong> in your world.
+                                        It skips:
+                                    </p>
+                                    <ul>
+                                        <li>Players on <strong>your team</strong>.</li>
+                                        <li>Players in creative or spectator mode.</li>
+                                        <li>
+                                            Players in a different world (the Overworld, the Nether and the End are
+                                            separate).
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        It works in every dimension, and updates twice a second while it is in your
+                                        <strong>hotbar or off hand</strong>. With nobody to point to, it spins.
+                                    </p>
+                                    <figure class="asmp-clip" data-clip="tracking-nearest">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: Following a Tracking Compass</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Hold a Tracking Compass and follow it to the nearest player.</span
+                                                >
+                                                <code>tracking-nearest</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Following a Tracking Compass</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="hunting">
+                                    <h2>Hunting a player</h2>
 
-  <main class="ms-main">
-    <div class="asmp-page">
-      <div class="asmp-grid">
-        <article>
-          <header class="asmp-head">
-            <img src="img/items/compass.png" class="asmp-head-icon mc" alt="" loading="lazy">
-            <span class="ms-eyebrow">AnotherSMPMisc &middot; The world</span>
-            <h1 class="ms-title">Player tracking</h1>
-            <p class="ms-rule">Craft a Tracking Compass to find the nearest player. Feed it someone&rsquo;s head and it hunts them down.</p>
-          </header>
-          <div class="facts"><div class="fact"><span class="ms-eyebrow">A hunt lasts</span><div class="fact-value">5 minutes</div></div><div class="fact"><span class="ms-eyebrow">Updates</span><div class="fact-value">Twice a second</div></div></div>
-          <div class="asmp-prose">
-<section id="compass">
-<h2>The Tracking Compass</h2>
+                                    <p>
+                                        Want a <em>specific</em> player, not just the nearest? Give the compass their
+                                        <strong>head</strong>.
+                                    </p>
+                                    <ol class="steps">
+                                        <li>
+                                            <strong>Get their head</strong>
+                                            <p>
+                                                Kill them with a <a href="#decapitate">Decapitate</a> weapon, or get the
+                                                head from someone who did.
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Open the compass</strong>
+                                            <p>
+                                                <kbd>Right-click</kbd> while holding the Tracking Compass. A menu opens.
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Give it the head</strong>
+                                            <p>Put the head in the slot and press confirm. The head is used up.</p>
+                                        </li>
+                                        <li>
+                                            <strong>Follow it</strong>
+                                            <p>
+                                                For the next <strong>5 minutes</strong> the compass points at that
+                                                player, wherever they are in your world. While you hold it, the bar
+                                                above your hotbar shows who you are hunting and how long is left.
+                                            </p>
+                                        </li>
+                                    </ol>
+                                    <ul>
+                                        <li>
+                                            If they <strong>log out</strong>, the compass points to their
+                                            <a href="sleepers.html">sleeper</a> instead.
+                                        </li>
+                                        <li>
+                                            If they are in another world, or logged out with no sleeper, it spins until
+                                            they are back.
+                                        </li>
+                                        <li>
+                                            The hunt is stored <strong>on the compass</strong>. Hand it to a teammate
+                                            and it keeps hunting for them.
+                                        </li>
+                                        <li>
+                                            When the 5 minutes are up, it goes back to pointing at the nearest player.
+                                        </li>
+                                    </ul>
+                                    <div class="callout callout-warn">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                        <div>
+                                            <span class="callout-title">They will know</span>
+                                            <p>
+                                                The hunted player is warned: a title says
+                                                <strong>&ldquo;You are being hunted!&rdquo;</strong> and tells them how
+                                                long it will last. If they log in while a hunt on them is still going,
+                                                they are told then.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <figure class="asmp-clip" data-clip="tracking-hunt">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: Hunting with a head</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Right-click the compass, put in a player head, confirm, then show
+                                                    the hunter&rsquo;s action bar and the hunted player&rsquo;s
+                                                    &ldquo;You are being hunted!&rdquo; title.</span
+                                                >
+                                                <code>tracking-hunt</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Hunting with a head</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="decapitate">
+                                    <h2>Getting heads: Decapitate</h2>
 
-<div class="recipe">
-  <div class="recipe-craft">
-    <div><div class="recipe-grid"><span class="mc-slot"></span><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"><img src="img/items/diamond.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Diamond</b></span></span><span class="mc-slot"></span><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"><img src="img/items/diamond.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Diamond</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Redstone"><img src="img/items/redstone.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Redstone</b></span></span><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"><img src="img/items/diamond.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Diamond</b></span></span><span class="mc-slot"></span><span class="mc-slot has-item" tabindex="0" aria-label="Diamond"><img src="img/items/diamond.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="">Diamond</b></span></span><span class="mc-slot"></span></div><span class="recipe-station">Crafting table</span></div>
-    <i class="bi bi-arrow-right recipe-arrow" aria-hidden="true"></i>
-    <div class="recipe-result"><span class="mc-slot has-item" tabindex="0" aria-label="Tracking Compass"><img src="img/items/compass.png" class="mc" alt="" loading="lazy"><span class="mc-tip" role="tooltip"><b class="n-lagoon">Tracking Compass</b><span>Points to the nearest player.</span><span>Right-click to hunt a player with their head</span></span></span></div>
-  </div>
-  <div class="recipe-body">
-    <span class="ms-eyebrow">Crafting</span>
-    <h3>Tracking Compass</h3>
-    <p>Four diamonds around a redstone dust.</p><p>Each compass keeps its own hunt, so they do not stack.</p>
-  </div>
-</div>
-<p>A Tracking Compass <strong>points to the nearest player</strong> in your world. It skips:</p>
-<ul><li>Players on <strong>your team</strong>.</li><li>Players in creative or spectator mode.</li><li>Players in a different world (the Overworld, the Nether and the End are separate).</li></ul>
-<p>It works in every dimension, and updates twice a second while it is in your <strong>hotbar or off hand</strong>. With nobody to point to, it spins.</p>
-<figure class="asmp-clip" data-clip="tracking-nearest">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Following a Tracking Compass</span>
-      <span class="asmp-clip-hint">Hold a Tracking Compass and follow it to the nearest player.</span>
-      <code>tracking-nearest</code>
-    </div>
-  </div>
-  <figcaption>Following a Tracking Compass</figcaption>
-</figure>
+                                    <div class="d-flex gap-4 align-items-start mb-3">
+                                        <span
+                                            class="mc-slot has-item glint"
+                                            tabindex="0"
+                                            aria-label="Netherite Sword"
+                                            style="--slot: 4rem; --src: url(img/items/netherite_sword.png)"
+                                            ><img
+                                                src="img/items/netherite_sword.png"
+                                                class="mc"
+                                                alt=""
+                                                loading="lazy"
+                                            /><span class="mc-tip mc-tip-vanilla" role="tooltip"
+                                                ><span class="mc-line"
+                                                    ><span style="color: #55ffff; text-shadow: 2px 2px 0 #153f3f"
+                                                        >Netherite Sword</span
+                                                    ></span
+                                                ><span class="mc-line"
+                                                    ><span style="color: #6a010e; text-shadow: 2px 2px 0 #1a0003"
+                                                        >D</span
+                                                    ><span style="color: #7b0114; text-shadow: 2px 2px 0 #1e0005"
+                                                        >e</span
+                                                    ><span style="color: #8b011a; text-shadow: 2px 2px 0 #220006"
+                                                        >c</span
+                                                    ><span style="color: #9c011f; text-shadow: 2px 2px 0 #270007"
+                                                        >a</span
+                                                    ><span style="color: #ac0125; text-shadow: 2px 2px 0 #2b0009"
+                                                        >p</span
+                                                    ><span style="color: #bd002b; text-shadow: 2px 2px 0 #2f000a"
+                                                        >i</span
+                                                    ><span style="color: #cd0031; text-shadow: 2px 2px 0 #33000c"
+                                                        >t</span
+                                                    ><span style="color: #de0036; text-shadow: 2px 2px 0 #37000d"
+                                                        >a</span
+                                                    ><span style="color: #ee003c; text-shadow: 2px 2px 0 #3b000f"
+                                                        >t</span
+                                                    ><span style="color: #ff0042; text-shadow: 2px 2px 0 #3f0010"
+                                                        >e</span
+                                                    ></span
+                                                ><span class="mc-line mc-gap"></span
+                                                ><span class="mc-line"
+                                                    ><span style="color: #aaaaaa; text-shadow: 2px 2px 0 #2a2a2a"
+                                                        >When in Main Hand:</span
+                                                    ></span
+                                                ><span class="mc-line"
+                                                    ><span style="color: #00aa00; text-shadow: 2px 2px 0 #002a00">
+                                                        8 Attack Damage</span
+                                                    ></span
+                                                ><span class="mc-line"
+                                                    ><span style="color: #00aa00; text-shadow: 2px 2px 0 #002a00">
+                                                        1.6 Attack Speed</span
+                                                    ></span
+                                                ></span
+                                            ></span
+                                        >
+                                        <div>
+                                            <p>
+                                                <strong>Decapitate</strong> is a new enchantment with one level. Kill a
+                                                player with a <strong>melee hit</strong> from a weapon with Decapitate
+                                                and <strong>they always drop their head</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <ul>
+                                        <li>It goes on swords, spears, maces, axes, pickaxes, shovels and hoes.</li>
+                                        <li>
+                                            You get it from the <strong>enchanting table</strong> or
+                                            <strong>villagers&rsquo; enchanted books</strong>. It is never found in
+                                            chests, fishing or on mobs.
+                                        </li>
+                                        <li>
+                                            Only players drop heads. Kills with arrows, tridents or explosions do not
+                                            count: it has to be the weapon in your hand.
+                                        </li>
+                                    </ul>
+                                    <figure class="asmp-clip" data-clip="tracking-decapitate">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: Decapitate</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Kill a player with a Decapitate sword and show their head
+                                                    dropping.</span
+                                                >
+                                                <code>tracking-decapitate</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Decapitate</figcaption>
+                                    </figure>
+                                </section>
+                            </div>
+                            <nav class="pager" aria-label="Pages">
+                                <a href="recipes.html"><span class="ms-eyebrow">Previous</span><b>Recipes</b></a
+                                ><a href="misc.html"><span class="ms-eyebrow">Next</span><b>Everything else</b></a>
+                            </nav>
+                        </article>
+                        <aside class="toc" aria-label="On this page">
+                            <span class="ms-eyebrow">On this page</span>
+                            <ol></ol>
+                        </aside>
+                    </div>
+                </div>
+            </main>
+        </div>
 
-</section>
-<section id="hunting">
-<h2>Hunting a player</h2>
-
-<p>Want a <em>specific</em> player, not just the nearest? Give the compass their <strong>head</strong>.</p>
-<ol class="steps"><li><strong>Get their head</strong><p>Kill them with a <a href="#decapitate">Decapitate</a> weapon, or get the head from someone who did.</p></li><li><strong>Open the compass</strong><p><kbd>Right-click</kbd> while holding the Tracking Compass. A menu opens.</p></li><li><strong>Give it the head</strong><p>Put the head in the slot and press confirm. The head is used up.</p></li><li><strong>Follow it</strong><p>For the next <strong>5 minutes</strong> the compass points at that player, wherever they are in your world. While you hold it, the bar above your hotbar shows who you are hunting and how long is left.</p></li></ol>
-<ul><li>If they <strong>log out</strong>, the compass points to their <a href="sleepers.html">sleeper</a> instead.</li><li>If they are in another world, or logged out with no sleeper, it spins until they are back.</li><li>The hunt is stored <strong>on the compass</strong>. Hand it to a teammate and it keeps hunting for them.</li><li>When the 5 minutes are up, it goes back to pointing at the nearest player.</li></ul>
-<div class="callout callout-warn"><i class="bi bi-eye" aria-hidden="true"></i><div><span class="callout-title">They will know</span><p>The hunted player is warned: a title says <strong>&ldquo;You are being hunted!&rdquo;</strong> and tells them how long it will last. If they log in while a hunt on them is still going, they are told then.</p></div></div>
-<figure class="asmp-clip" data-clip="tracking-hunt">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Hunting with a head</span>
-      <span class="asmp-clip-hint">Right-click the compass, put in a player head, confirm, then show the hunter&rsquo;s action bar and the hunted player&rsquo;s &ldquo;You are being hunted!&rdquo; title.</span>
-      <code>tracking-hunt</code>
-    </div>
-  </div>
-  <figcaption>Hunting with a head</figcaption>
-</figure>
-
-</section>
-<section id="decapitate">
-<h2>Getting heads: Decapitate</h2>
-
-<div class="d-flex gap-4 align-items-start mb-3"><span class="mc-slot has-item glint" tabindex="0" aria-label="Netherite Sword" style="--slot:4rem;--src:url(img/items/netherite_sword.png)"><img src="img/items/netherite_sword.png" class="mc" alt="" loading="lazy"><span class="mc-tip mc-tip-vanilla" role="tooltip"><span class="mc-line"><span style="color:#55ffff;text-shadow:2px 2px 0 #153f3f">Netherite Sword</span></span><span class="mc-line"><span style="color:#6a010e;text-shadow:2px 2px 0 #1a0003">D</span><span style="color:#7b0114;text-shadow:2px 2px 0 #1e0005">e</span><span style="color:#8b011a;text-shadow:2px 2px 0 #220006">c</span><span style="color:#9c011f;text-shadow:2px 2px 0 #270007">a</span><span style="color:#ac0125;text-shadow:2px 2px 0 #2b0009">p</span><span style="color:#bd002b;text-shadow:2px 2px 0 #2f000a">i</span><span style="color:#cd0031;text-shadow:2px 2px 0 #33000c">t</span><span style="color:#de0036;text-shadow:2px 2px 0 #37000d">a</span><span style="color:#ee003c;text-shadow:2px 2px 0 #3b000f">t</span><span style="color:#ff0042;text-shadow:2px 2px 0 #3f0010">e</span></span><span class="mc-line mc-gap"></span><span class="mc-line"><span style="color:#aaaaaa;text-shadow:2px 2px 0 #2a2a2a">When in Main Hand:</span></span><span class="mc-line"><span style="color:#00aa00;text-shadow:2px 2px 0 #002a00"> 8 Attack Damage</span></span><span class="mc-line"><span style="color:#00aa00;text-shadow:2px 2px 0 #002a00"> 1.6 Attack Speed</span></span></span></span><div>
-<p><strong>Decapitate</strong> is a new enchantment with one level. Kill a player with a <strong>melee hit</strong> from a weapon with Decapitate and <strong>they always drop their head</strong>.</p></div></div>
-<ul><li>It goes on swords, spears, maces, axes, pickaxes, shovels and hoes.</li><li>You get it from the <strong>enchanting table</strong> or <strong>villagers&rsquo; enchanted books</strong>. It is never found in chests, fishing or on mobs.</li><li>Only players drop heads. Kills with arrows, tridents or explosions do not count: it has to be the weapon in your hand.</li></ul>
-<figure class="asmp-clip" data-clip="tracking-decapitate">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Decapitate</span>
-      <span class="asmp-clip-hint">Kill a player with a Decapitate sword and show their head dropping.</span>
-      <code>tracking-decapitate</code>
-    </div>
-  </div>
-  <figcaption>Decapitate</figcaption>
-</figure>
-
-</section>
-
-          </div>
-          <nav class="pager" aria-label="Pages"><a href="recipes.html"><span class="ms-eyebrow">Previous</span><b>Recipes</b></a><a href="misc.html"><span class="ms-eyebrow">Next</span><b>Everything else</b></a></nav>
-        </article>
-        <aside class="toc" aria-label="On this page">
-          <span class="ms-eyebrow">On this page</span>
-          <ol></ol>
-        </aside>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/mostudio.js"></script>
-<script src="js/values.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/site.js"></script>
-
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/mostudio.js"></script>
+        <script src="js/values.js"></script>
+        <script src="js/clips.js"></script>
+        <script src="js/site.js"></script>
+    </body>
 </html>

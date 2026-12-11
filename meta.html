@@ -1,134 +1,311 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meta rotation — Another SMP</title>
-  <meta name="description" content="Each week of the rotation, items move in and out of use, so the best gear and tactics keep changing. Here is what is allowed in every week, with the current one highlighted.">
-  <link rel="icon" type="image/png" href="img/logo-512.png">
-  <link rel="apple-touch-icon" href="img/logo-512.png">
-  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/mostudio-theme.css">
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Meta rotation — Another SMP</title>
+        <meta
+            name="description"
+            content="Each week of the rotation, items move in and out of use, so the best gear and tactics keep changing. Here is what is allowed in every week, with the current one highlighted."
+        />
+        <link rel="icon" type="image/png" href="img/logo-512.png" />
+        <link rel="apple-touch-icon" href="img/logo-512.png" />
+        <script>
+            try {
+                localStorage.getItem("ms-sidebar-collapsed") === "1" &&
+                    document.documentElement.classList.add("ms-sidebar-collapsed");
+            } catch (e) {}
+        </script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="css/mostudio-theme.css" />
+        <link rel="stylesheet" href="css/site.css" />
+    </head>
+    <body>
+        <div class="ms-layout">
+            <aside class="ms-sidebar" id="ms-sidebar">
+                <div class="ms-sidebar-head">
+                    <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+                        <img src="img/logo-512.png" alt="" />
+                        <span class="ms-brand asmp-brand text-fill-image"
+                            ><span class="ms-brand-full">Another<br />SMP</span
+                            ><span class="ms-brand-mini"><img src="img/logo-512.png" alt="" /></span
+                        ></span>
+                    </a>
+                    <button
+                        class="ms-sidebar-toggle"
+                        type="button"
+                        data-ms-toggle="sidebar"
+                        aria-controls="ms-sidebar"
+                        aria-expanded="true"
+                        aria-label="Collapse navigation"
+                    >
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div class="ms-layout">
+                <nav class="ms-nav" aria-label="Main">
+                    <a href="index.html"
+                        ><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a
+                    >
+                    <span class="ms-nav-group">Bases</span
+                    ><a href="teams.html"
+                        ><img class="ms-nav-icon" src="img/items/name_tag.png" alt="" /><span class="ms-nav-label"
+                            >Teams</span
+                        ></a
+                    >
+                    <a href="claims.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/reinforced_deepslate.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Claims</span></a
+                    >
+                    <a href="raiding.html"
+                        ><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering: auto" /><span
+                            class="ms-nav-label"
+                            >Raiding</span
+                        ></a
+                    >
+                    <span class="ms-nav-group">Fighting</span
+                    ><a href="combat.html"
+                        ><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt="" /><span
+                            class="ms-nav-label"
+                            >Combat</span
+                        ></a
+                    >
+                    <a href="cooldowns.html"
+                        ><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt="" /><span class="ms-nav-label"
+                            >Cooldowns</span
+                        ></a
+                    >
+                    <a href="sleepers.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/player_head.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Sleepers</span></a
+                    >
+                    <span class="ms-nav-group">The world</span
+                    ><a href="meta.html" class="active" aria-current="page"
+                        ><img class="ms-nav-icon" src="img/items/barrier.png" alt="" /><span class="ms-nav-label"
+                            >Meta rotation</span
+                        ></a
+                    >
+                    <a href="recipes.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/crafting_table.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Recipes</span></a
+                    >
+                    <a href="tracking.html"
+                        ><img class="ms-nav-icon" src="img/items/compass.png" alt="" /><span class="ms-nav-label"
+                            >Tracking</span
+                        ></a
+                    >
+                    <a href="misc.html"
+                        ><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt="" /><span class="ms-nav-label"
+                            >Everything else</span
+                        ></a
+                    >
+                </nav>
 
-  <aside class="ms-sidebar" id="ms-sidebar">
-    <div class="ms-sidebar-head">
-      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
-        <img src="img/logo-512.png" alt="">
-        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
-      </a>
-      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
-              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
-        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-      </button>
-    </div>
+                <div class="ms-sidebar-footer">
+                    <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+                    <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+                    <p class="mb-0 small">
+                        &copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated
+                        with Mojang or Microsoft.
+                    </p>
+                </div>
+            </aside>
 
-    <nav class="ms-nav" aria-label="Main">
-<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
-<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
-<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
-<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
-<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
-<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
-<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
-<span class="ms-nav-group">The world</span><a href="meta.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
-<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
-<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
-<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
-    </nav>
+            <main class="ms-main">
+                <div class="asmp-page">
+                    <div class="asmp-grid asmp-grid-wide">
+                        <article>
+                            <header class="asmp-head">
+                                <img src="img/items/barrier.png" class="asmp-head-icon mc" alt="" loading="lazy" />
+                                <span class="ms-eyebrow">LavsVault &middot; The world</span>
+                                <h1 class="ms-title">Meta rotation</h1>
+                                <p class="ms-rule">
+                                    Each week of the rotation, items move in and out of use, so the best gear and
+                                    tactics keep changing. Here is what is allowed in every week, with the current one
+                                    highlighted.
+                                </p>
+                            </header>
+                            <div class="facts">
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Week 1 starts</span>
+                                    <div class="fact-value">Sat 19 Dec 2026</div>
+                                    <div class="fact-note">20:00 UTC</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">New week</span>
+                                    <div class="fact-value">Every Saturday</div>
+                                    <div class="fact-note">20:00 UTC</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Rotation runs for</span>
+                                    <div class="fact-value">6 weeks</div>
+                                    <div class="fact-note">It does not repeat</div>
+                                </div>
+                            </div>
+                            <div class="asmp-prose">
+                                <section id="schedule">
+                                    <h2>The rotation</h2>
 
-    <div class="ms-sidebar-footer">
-      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
-      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
-      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
-    </div>
-  </aside>
+                                    <p>
+                                        The meta rotation runs for six weeks from the start of the season. Each week has
+                                        a theme, and items move between being <strong>usable</strong>,
+                                        <strong>collect only</strong> and <strong>banned</strong>. The week it is now is
+                                        highlighted; a dot marks something that changed that week. Weeks rotate every
+                                        <strong>Saturday at 20:00 UTC</strong>, and the rotation does not repeat after
+                                        week 6.
+                                    </p>
+                                    <div class="rot-legend">
+                                        <span><span class="rot-swatch rot-U"></span><b>Usable</b> collect and use</span>
+                                        <span
+                                            ><span class="rot-swatch rot-C"></span><b>Collect</b> store only,
+                                            can&rsquo;t use yet</span
+                                        >
+                                        <span
+                                            ><span class="rot-swatch rot-B"></span><b>Banned</b> can&rsquo;t collect or
+                                            use</span
+                                        >
+                                        <span
+                                            ><span class="rot-swatch rot-O"></span><b>Open</b> the dimension can be
+                                            entered</span
+                                        >
+                                        <span><i class="rot-dot rot-dot-legend"></i>Changed that week</span>
+                                    </div>
+                                    <div data-rotation-table></div>
+                                    <h3>Banned all season</h3>
+                                    <ul data-rotation-allseason></ul>
+                                </section>
+                                <section id="states">
+                                    <h2>What each state means</h2>
 
-  <main class="ms-main">
-    <div class="asmp-page">
-      <div class="asmp-grid asmp-grid-wide">
-        <article>
-          <header class="asmp-head">
-            <img src="img/items/barrier.png" class="asmp-head-icon mc" alt="" loading="lazy">
-            <span class="ms-eyebrow">LavsVault &middot; The world</span>
-            <h1 class="ms-title">Meta rotation</h1>
-            <p class="ms-rule">Each week of the rotation, items move in and out of use, so the best gear and tactics keep changing. Here is what is allowed in every week, with the current one highlighted.</p>
-          </header>
-          <div class="facts"><div class="fact"><span class="ms-eyebrow">Week 1 starts</span><div class="fact-value">Sat 19 Dec 2026</div><div class="fact-note">20:00 UTC</div></div><div class="fact"><span class="ms-eyebrow">New week</span><div class="fact-value">Every Saturday</div><div class="fact-note">20:00 UTC</div></div><div class="fact"><span class="ms-eyebrow">Rotation runs for</span><div class="fact-value">6 weeks</div><div class="fact-note">It does not repeat</div></div></div>
-          <div class="asmp-prose">
-<section id="schedule">
-<h2>The rotation</h2>
+                                    <div class="row g-4">
+                                        <div class="col-md-4">
+                                            <div class="callout h-100 my-0 rot-callout-U">
+                                                <i class="bi bi-check-circle"></i>
+                                                <div>
+                                                    <span class="callout-title">Usable</span>
+                                                    <p>Works as normal: craft it, find it, use it.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="callout h-100 my-0 rot-callout-C">
+                                                <i class="bi bi-box-seam"></i>
+                                                <div>
+                                                    <span class="callout-title">Collect only</span>
+                                                    <p>
+                                                        You can pick it up, mine it and store it, but not use it: no
+                                                        placing, eating, drinking, wearing or attacking with it. For
+                                                        materials, &ldquo;use&rdquo; means crafting or smithing with
+                                                        them. Stock up for the week it becomes usable.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="callout h-100 my-0 rot-callout-B">
+                                                <i class="bi bi-slash-circle"></i>
+                                                <div>
+                                                    <span class="callout-title">Banned</span>
+                                                    <p>
+                                                        Out of the game: you cannot craft it, loot it, get it from mobs
+                                                        or villagers, pick it up or move it in or out of a container,
+                                                        and you cannot use it.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="mt-4">
+                                        <strong>Enchantments</strong> and <strong>potions</strong> are vaulted as a
+                                        whole: while banned there is no enchanting or brewing, nothing enchanted or
+                                        brewed comes from loot or villagers, and enchanted gear cannot be used.
+                                    </p>
+                                </section>
+                                <section id="carrying">
+                                    <h2>Keeping your items through the rotation</h2>
 
-<p>The meta rotation runs for six weeks from the start of the season. Each week has a theme, and items move between being <strong>usable</strong>, <strong>collect only</strong> and <strong>banned</strong>. The week it is now is highlighted; a dot marks something that changed that week. Weeks rotate every <strong>Saturday at 20:00 UTC</strong>, and the rotation does not repeat after week 6.</p>
-<div class="rot-legend">
-  <span><span class="rot-swatch rot-U"></span><b>Usable</b> collect and use</span>
-  <span><span class="rot-swatch rot-C"></span><b>Collect</b> store only, can&rsquo;t use yet</span>
-  <span><span class="rot-swatch rot-B"></span><b>Banned</b> can&rsquo;t collect or use</span>
-  <span><span class="rot-swatch rot-O"></span><b>Open</b> the dimension can be entered</span>
-  <span><i class="rot-dot rot-dot-legend"></i>Changed that week</span>
-</div>
-<div data-rotation-table></div>
-<h3>Banned all season</h3>
-<ul data-rotation-allseason></ul>
+                                    <p>
+                                        Collect-only items are meant to wait in your <strong>chests</strong> until their
+                                        week comes. Items in a chest stay there; you just cannot use them yet.
+                                    </p>
+                                    <ul>
+                                        <li>
+                                            When you log in, anything you carry that is <strong>banned</strong> that
+                                            week is dropped at your feet, and you cannot pick it back up while it is
+                                            banned.
+                                        </li>
+                                        <li>
+                                            Armour you are wearing that you can no longer use is taken off and put in
+                                            your inventory (or dropped, if it is full).
+                                        </li>
+                                    </ul>
+                                    <div data-if="ender_chest.drop_on_death">
+                                        <div class="callout callout-warn">
+                                            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                            <div>
+                                                <span class="callout-title">Ender chests drop</span>
+                                                <p>
+                                                    Your <strong>ender chest is not safe storage</strong> on Another
+                                                    SMP: everything in it drops when you die<span
+                                                        data-if="sleepers.drop_ender_chest_on_death"
+                                                        >, and when your sleeper is killed</span
+                                                    >. Keep what you are saving for later in a chest in your base. See
+                                                    <a href="misc.html#ender-chest">ender chests</a>.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <figure class="asmp-clip" data-clip="meta-vault">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: A vaulted item</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Try to use a collect-only item and pick up a banned one.</span
+                                                >
+                                                <code>meta-vault</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>A vaulted item</figcaption>
+                                    </figure>
+                                </section>
+                            </div>
+                            <nav class="pager" aria-label="Pages">
+                                <a href="sleepers.html"><span class="ms-eyebrow">Previous</span><b>Sleepers</b></a
+                                ><a href="recipes.html"><span class="ms-eyebrow">Next</span><b>Recipes</b></a>
+                            </nav>
+                        </article>
+                        <aside class="toc" aria-label="On this page">
+                            <span class="ms-eyebrow">On this page</span>
+                            <ol></ol>
+                        </aside>
+                    </div>
+                </div>
+            </main>
+        </div>
 
-</section>
-<section id="states">
-<h2>What each state means</h2>
-
-<div class="row g-4">
-<div class="col-md-4"><div class="callout h-100 my-0 rot-callout-U"><i class="bi bi-check-circle"></i><div><span class="callout-title">Usable</span>
-<p>Works as normal: craft it, find it, use it.</p></div></div></div>
-<div class="col-md-4"><div class="callout h-100 my-0 rot-callout-C"><i class="bi bi-box-seam"></i><div><span class="callout-title">Collect only</span>
-<p>You can pick it up, mine it and store it, but not use it: no placing, eating, drinking, wearing or attacking with it. For materials, &ldquo;use&rdquo; means crafting or smithing with them. Stock up for the week it becomes usable.</p></div></div></div>
-<div class="col-md-4"><div class="callout h-100 my-0 rot-callout-B"><i class="bi bi-slash-circle"></i><div><span class="callout-title">Banned</span>
-<p>Out of the game: you cannot craft it, loot it, get it from mobs or villagers, pick it up or move it in or out of a container, and you cannot use it.</p></div></div></div>
-</div>
-<p class="mt-4"><strong>Enchantments</strong> and <strong>potions</strong> are vaulted as a whole: while banned there is no enchanting or brewing, nothing enchanted or brewed comes from loot or villagers, and enchanted gear cannot be used.</p>
-
-</section>
-<section id="carrying">
-<h2>Keeping your items through the rotation</h2>
-
-<p>Collect-only items are meant to wait in your <strong>chests</strong> until their week comes. Items in a chest stay there; you just cannot use them yet.</p>
-<ul><li>When you log in, anything you carry that is <strong>banned</strong> that week is dropped at your feet, and you cannot pick it back up while it is banned.</li><li>Armour you are wearing that you can no longer use is taken off and put in your inventory (or dropped, if it is full).</li></ul>
-<div data-if="ender_chest.drop_on_death"><div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><span class="callout-title">Ender chests drop</span><p>Your <strong>ender chest is not safe storage</strong> on Another SMP: everything in it drops when you die<span data-if="sleepers.drop_ender_chest_on_death">, and when your sleeper is killed</span>. Keep what you are saving for later in a chest in your base. See <a href="misc.html#ender-chest">ender chests</a>.</p></div></div></div>
-<figure class="asmp-clip" data-clip="meta-vault">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: A vaulted item</span>
-      <span class="asmp-clip-hint">Try to use a collect-only item and pick up a banned one.</span>
-      <code>meta-vault</code>
-    </div>
-  </div>
-  <figcaption>A vaulted item</figcaption>
-</figure>
-
-</section>
-
-          </div>
-          <nav class="pager" aria-label="Pages"><a href="sleepers.html"><span class="ms-eyebrow">Previous</span><b>Sleepers</b></a><a href="recipes.html"><span class="ms-eyebrow">Next</span><b>Recipes</b></a></nav>
-        </article>
-        <aside class="toc" aria-label="On this page">
-          <span class="ms-eyebrow">On this page</span>
-          <ol></ol>
-        </aside>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/mostudio.js"></script>
-<script src="js/values.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/site.js"></script>
-<script src="js/rotation.js"></script><script src="js/meta.js"></script>
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/mostudio.js"></script>
+        <script src="js/values.js"></script>
+        <script src="js/clips.js"></script>
+        <script src="js/site.js"></script>
+        <script src="js/rotation.js"></script>
+        <script src="js/meta.js"></script>
+    </body>
 </html>

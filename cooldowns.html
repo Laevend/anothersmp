@@ -1,156 +1,383 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pearl &amp;amp; trident cooldowns — Another SMP</title>
-  <meta name="description" content="In long fights, ender pearls and riptide tridents take longer to reuse each time you use them, so fights do not turn into endless chases.">
-  <link rel="icon" type="image/png" href="img/logo-512.png">
-  <link rel="apple-touch-icon" href="img/logo-512.png">
-  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/mostudio-theme.css">
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pearl &amp;amp; trident cooldowns — Another SMP</title>
+        <meta
+            name="description"
+            content="In long fights, ender pearls and riptide tridents take longer to reuse each time you use them, so fights do not turn into endless chases."
+        />
+        <link rel="icon" type="image/png" href="img/logo-512.png" />
+        <link rel="apple-touch-icon" href="img/logo-512.png" />
+        <script>
+            try {
+                localStorage.getItem("ms-sidebar-collapsed") === "1" &&
+                    document.documentElement.classList.add("ms-sidebar-collapsed");
+            } catch (e) {}
+        </script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="css/mostudio-theme.css" />
+        <link rel="stylesheet" href="css/site.css" />
+    </head>
+    <body>
+        <div class="ms-layout">
+            <aside class="ms-sidebar" id="ms-sidebar">
+                <div class="ms-sidebar-head">
+                    <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+                        <img src="img/logo-512.png" alt="" />
+                        <span class="ms-brand asmp-brand text-fill-image"
+                            ><span class="ms-brand-full">Another<br />SMP</span
+                            ><span class="ms-brand-mini"><img src="img/logo-512.png" alt="" /></span
+                        ></span>
+                    </a>
+                    <button
+                        class="ms-sidebar-toggle"
+                        type="button"
+                        data-ms-toggle="sidebar"
+                        aria-controls="ms-sidebar"
+                        aria-expanded="true"
+                        aria-label="Collapse navigation"
+                    >
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div class="ms-layout">
+                <nav class="ms-nav" aria-label="Main">
+                    <a href="index.html"
+                        ><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a
+                    >
+                    <span class="ms-nav-group">Bases</span
+                    ><a href="teams.html"
+                        ><img class="ms-nav-icon" src="img/items/name_tag.png" alt="" /><span class="ms-nav-label"
+                            >Teams</span
+                        ></a
+                    >
+                    <a href="claims.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/reinforced_deepslate.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Claims</span></a
+                    >
+                    <a href="raiding.html"
+                        ><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering: auto" /><span
+                            class="ms-nav-label"
+                            >Raiding</span
+                        ></a
+                    >
+                    <span class="ms-nav-group">Fighting</span
+                    ><a href="combat.html"
+                        ><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt="" /><span
+                            class="ms-nav-label"
+                            >Combat</span
+                        ></a
+                    >
+                    <a href="cooldowns.html" class="active" aria-current="page"
+                        ><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt="" /><span class="ms-nav-label"
+                            >Cooldowns</span
+                        ></a
+                    >
+                    <a href="sleepers.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/player_head.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Sleepers</span></a
+                    >
+                    <span class="ms-nav-group">The world</span
+                    ><a href="meta.html"
+                        ><img class="ms-nav-icon" src="img/items/barrier.png" alt="" /><span class="ms-nav-label"
+                            >Meta rotation</span
+                        ></a
+                    >
+                    <a href="recipes.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/crafting_table.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Recipes</span></a
+                    >
+                    <a href="tracking.html"
+                        ><img class="ms-nav-icon" src="img/items/compass.png" alt="" /><span class="ms-nav-label"
+                            >Tracking</span
+                        ></a
+                    >
+                    <a href="misc.html"
+                        ><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt="" /><span class="ms-nav-label"
+                            >Everything else</span
+                        ></a
+                    >
+                </nav>
 
-  <aside class="ms-sidebar" id="ms-sidebar">
-    <div class="ms-sidebar-head">
-      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
-        <img src="img/logo-512.png" alt="">
-        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
-      </a>
-      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
-              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
-        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-      </button>
-    </div>
+                <div class="ms-sidebar-footer">
+                    <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+                    <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+                    <p class="mb-0 small">
+                        &copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated
+                        with Mojang or Microsoft.
+                    </p>
+                </div>
+            </aside>
 
-    <nav class="ms-nav" aria-label="Main">
-<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
-<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
-<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
-<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
-<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
-<a href="cooldowns.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
-<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
-<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
-<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
-<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
-<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
-    </nav>
+            <main class="ms-main">
+                <div class="asmp-page">
+                    <div class="asmp-grid">
+                        <article>
+                            <header class="asmp-head">
+                                <img src="img/items/ender_pearl.png" class="asmp-head-icon mc" alt="" loading="lazy" />
+                                <span class="ms-eyebrow">ExpoCool &middot; Fighting</span>
+                                <h1 class="ms-title">Pearl &amp; trident cooldowns</h1>
+                                <p class="ms-rule">
+                                    In long fights, ender pearls and riptide tridents take longer to reuse each time you
+                                    use them, so fights do not turn into endless chases.
+                                </p>
+                            </header>
+                            <div class="facts">
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Starts after</span>
+                                    <div class="fact-value">
+                                        <span data-v="combat.elapsed_time_to_enable_cooldown"></span>
+                                    </div>
+                                    <div class="fact-note">Of being in combat</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Pearls, at most</span>
+                                    <div class="fact-value">
+                                        <span data-v="cooldown.enderpearl.max_cooldown"></span>
+                                    </div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Riptide, at most</span>
+                                    <div class="fact-value"><span data-v="cooldown.trident.max_cooldown"></span></div>
+                                </div>
+                            </div>
+                            <div class="asmp-prose">
+                                <section id="normal">
+                                    <h2>Out of combat: nothing changes</h2>
 
-    <div class="ms-sidebar-footer">
-      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
-      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
-      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
-    </div>
-  </aside>
+                                    <p>
+                                        <img
+                                            src="img/items/ender_pearl.png"
+                                            class="mc-inline mc"
+                                            alt=""
+                                            loading="lazy"
+                                        />
+                                        Ender pearls have their normal one-second cooldown, and
+                                        <img src="img/items/trident.png" class="mc-inline mc" alt="" loading="lazy" />
+                                        riptide tridents have none. You can travel as you always would.
+                                    </p>
+                                </section>
+                                <section id="growing">
+                                    <h2>In a long fight: cooldowns grow</h2>
 
-  <main class="ms-main">
-    <div class="asmp-page">
-      <div class="asmp-grid">
-        <article>
-          <header class="asmp-head">
-            <img src="img/items/ender_pearl.png" class="asmp-head-icon mc" alt="" loading="lazy">
-            <span class="ms-eyebrow">ExpoCool &middot; Fighting</span>
-            <h1 class="ms-title">Pearl &amp; trident cooldowns</h1>
-            <p class="ms-rule">In long fights, ender pearls and riptide tridents take longer to reuse each time you use them, so fights do not turn into endless chases.</p>
-          </header>
-          <div class="facts"><div class="fact"><span class="ms-eyebrow">Starts after</span><div class="fact-value"><span data-v="combat.elapsed_time_to_enable_cooldown"></span></div><div class="fact-note">Of being in combat</div></div><div class="fact"><span class="ms-eyebrow">Pearls, at most</span><div class="fact-value"><span data-v="cooldown.enderpearl.max_cooldown"></span></div></div><div class="fact"><span class="ms-eyebrow">Riptide, at most</span><div class="fact-value"><span data-v="cooldown.trident.max_cooldown"></span></div></div></div>
-          <div class="asmp-prose">
-<section id="normal">
-<h2>Out of combat: nothing changes</h2>
+                                    <p>
+                                        Once you have been <a href="combat.html">in combat</a> for
+                                        <span data-v="combat.elapsed_time_to_enable_cooldown"></span>, every ender pearl
+                                        you throw and every riptide you use makes the next cooldown
+                                        <strong>longer</strong>. Each use multiplies it:
+                                    </p>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>
+                                                        <img
+                                                            src="img/items/ender_pearl.png"
+                                                            class="mc-inline mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        />
+                                                        Ender pearl
+                                                    </th>
+                                                    <th>
+                                                        <img
+                                                            src="img/items/trident.png"
+                                                            class="mc-inline mc"
+                                                            alt=""
+                                                            loading="lazy"
+                                                        />
+                                                        Riptide trident
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Each use multiplies the cooldown by</td>
+                                                    <td><span data-v="cooldown.enderpearl.multiplier"></span></td>
+                                                    <td><span data-v="cooldown.trident.base_multiplier"></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Shortest cooldown</td>
+                                                    <td><span data-v="cooldown.enderpearl.min_cooldown"></span></td>
+                                                    <td><span data-v="cooldown.trident.min_cooldown"></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Longest cooldown</td>
+                                                    <td><span data-v="cooldown.enderpearl.max_cooldown"></span></td>
+                                                    <td><span data-v="cooldown.trident.max_cooldown"></span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Wait this long without using it&hellip;</td>
+                                                    <td>
+                                                        <span data-v="cooldown.enderpearl.cooldown_deduct_delay"></span>
+                                                    </td>
+                                                    <td>
+                                                        <span data-v="cooldown.trident.cooldown_deduct_delay"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>&hellip;and the cooldown goes down by</td>
+                                                    <td>
+                                                        <span
+                                                            data-v="cooldown.enderpearl.cooldown_deduct_amount"
+                                                        ></span>
+                                                    </td>
+                                                    <td>
+                                                        <span data-v="cooldown.trident.cooldown_deduct_amount"></span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        The two are separate: spamming pearls does not slow your trident, and the other
+                                        way round.
+                                    </p>
+                                </section>
+                                <section id="cooling-off">
+                                    <h2>Cooling off</h2>
 
-<p><img src="img/items/ender_pearl.png" class="mc-inline mc" alt="" loading="lazy"> Ender pearls have their normal one-second cooldown, and <img src="img/items/trident.png" class="mc-inline mc" alt="" loading="lazy"> riptide tridents have none. You can travel as you always would.</p>
+                                    <p>
+                                        Hold off for a while and the cooldown comes back down. For every
+                                        <span data-v="cooldown.enderpearl.cooldown_deduct_delay"></span> you go without
+                                        throwing a pearl, its cooldown drops by
+                                        <span data-v="cooldown.enderpearl.cooldown_deduct_amount"></span>, and your next
+                                        throw is <strong>not</strong> multiplied. Wait long enough and it is back to the
+                                        start. Riptide works the same way with its own numbers.
+                                    </p>
+                                    <p>When your fight ends, both go straight back to normal.</p>
+                                </section>
+                                <section id="try-it">
+                                    <h2>Try it</h2>
 
-</section>
-<section id="growing">
-<h2>In a long fight: cooldowns grow</h2>
+                                    <p>
+                                        Press the buttons to see how the cooldown grows as you keep using an item, and
+                                        how waiting brings it down. It assumes you use the item again as soon as you
+                                        can.
+                                    </p>
+                                    <div class="sim" data-sim>
+                                        <div class="sim-head">
+                                            <span class="ms-eyebrow">Cooldown simulator</span>
+                                            <div class="sim-tabs d-flex gap-2" role="group" aria-label="Item">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary"
+                                                    data-sim-kind="pearl"
+                                                    aria-pressed="true"
+                                                >
+                                                    <img
+                                                        src="img/items/ender_pearl.png"
+                                                        class="mc-inline mc"
+                                                        alt=""
+                                                        loading="lazy"
+                                                    />
+                                                    Ender pearl
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-outline-secondary"
+                                                    data-sim-kind="trident"
+                                                    aria-pressed="false"
+                                                >
+                                                    <img
+                                                        src="img/items/trident.png"
+                                                        class="mc-inline mc"
+                                                        alt=""
+                                                        loading="lazy"
+                                                    />
+                                                    Riptide
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="sim-body">
+                                            <div class="sim-now">
+                                                <span class="sim-now-value">0.0s</span
+                                                ><span class="sim-now-label">current cooldown</span>
+                                            </div>
+                                            <div class="sim-bars" aria-live="polite"></div>
+                                            <div class="sim-axis">
+                                                <span>Uses &rarr;</span><span class="sim-axis-max"></span>
+                                            </div>
+                                            <div class="sim-actions">
+                                                <button type="button" class="btn btn-primary" data-sim-use>
+                                                    Throw a pearl
+                                                </button>
+                                                <button type="button" class="btn btn-outline-primary" data-sim-wait>
+                                                    Wait
+                                                </button>
+                                                <button type="button" class="btn btn-link" data-sim-reset>Reset</button>
+                                            </div>
+                                            <div class="sim-log" aria-live="polite"></div>
+                                        </div>
+                                        <div class="sim-note" hidden>
+                                            <i class="bi bi-info-circle text-gold"></i> Example numbers: the
+                                            server&rsquo;s own will be used here once they are filled in.
+                                        </div>
+                                    </div>
+                                    <figure class="asmp-clip" data-clip="cooldowns-pearls">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title"
+                                                    >Clip: Pearl cooldowns in a long fight</span
+                                                >
+                                                <span class="asmp-clip-hint"
+                                                    >Throw pearls one after another in a fight and show the cooldown bar
+                                                    on the pearl getting longer each time.</span
+                                                >
+                                                <code>cooldowns-pearls</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Pearl cooldowns in a long fight</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="relog">
+                                    <h2>Logging out does not reset it</h2>
 
-<p>Once you have been <a href="combat.html">in combat</a> for <span data-v="combat.elapsed_time_to_enable_cooldown"></span>, every ender pearl you throw and every riptide you use makes the next cooldown <strong>longer</strong>. Each use multiplies it:</p>
-<div class="table-responsive"><table class="table"><thead><tr><th></th><th><img src="img/items/ender_pearl.png" class="mc-inline mc" alt="" loading="lazy"> Ender pearl</th><th><img src="img/items/trident.png" class="mc-inline mc" alt="" loading="lazy"> Riptide trident</th></tr></thead><tbody>
-<tr><td>Each use multiplies the cooldown by</td><td><span data-v="cooldown.enderpearl.multiplier"></span></td><td><span data-v="cooldown.trident.base_multiplier"></span></td></tr>
-<tr><td>Shortest cooldown</td><td><span data-v="cooldown.enderpearl.min_cooldown"></span></td><td><span data-v="cooldown.trident.min_cooldown"></span></td></tr>
-<tr><td>Longest cooldown</td><td><span data-v="cooldown.enderpearl.max_cooldown"></span></td><td><span data-v="cooldown.trident.max_cooldown"></span></td></tr>
-<tr><td>Wait this long without using it&hellip;</td><td><span data-v="cooldown.enderpearl.cooldown_deduct_delay"></span></td><td><span data-v="cooldown.trident.cooldown_deduct_delay"></span></td></tr>
-<tr><td>&hellip;and the cooldown goes down by</td><td><span data-v="cooldown.enderpearl.cooldown_deduct_amount"></span></td><td><span data-v="cooldown.trident.cooldown_deduct_amount"></span></td></tr>
-</tbody></table></div>
-<p>The two are separate: spamming pearls does not slow your trident, and the other way round.</p>
+                                    <p>
+                                        If you log out in the middle of a fight, whatever was left of your cooldowns is
+                                        kept. Come back while your fight would still have been going and you get it
+                                        back.
+                                    </p>
+                                </section>
+                            </div>
+                            <nav class="pager" aria-label="Pages">
+                                <a href="combat.html"><span class="ms-eyebrow">Previous</span><b>Combat</b></a
+                                ><a href="sleepers.html"><span class="ms-eyebrow">Next</span><b>Sleepers</b></a>
+                            </nav>
+                        </article>
+                        <aside class="toc" aria-label="On this page">
+                            <span class="ms-eyebrow">On this page</span>
+                            <ol></ol>
+                        </aside>
+                    </div>
+                </div>
+            </main>
+        </div>
 
-</section>
-<section id="cooling-off">
-<h2>Cooling off</h2>
-
-<p>Hold off for a while and the cooldown comes back down. For every <span data-v="cooldown.enderpearl.cooldown_deduct_delay"></span> you go without throwing a pearl, its cooldown drops by <span data-v="cooldown.enderpearl.cooldown_deduct_amount"></span>, and your next throw is <strong>not</strong> multiplied. Wait long enough and it is back to the start. Riptide works the same way with its own numbers.</p>
-<p>When your fight ends, both go straight back to normal.</p>
-
-</section>
-<section id="try-it">
-<h2>Try it</h2>
-
-<p>Press the buttons to see how the cooldown grows as you keep using an item, and how waiting brings it down. It assumes you use the item again as soon as you can.</p>
-<div class="sim" data-sim>
-  <div class="sim-head">
-    <span class="ms-eyebrow">Cooldown simulator</span>
-    <div class="sim-tabs d-flex gap-2" role="group" aria-label="Item">
-      <button type="button" class="btn btn-sm btn-primary" data-sim-kind="pearl" aria-pressed="true"><img src="img/items/ender_pearl.png" class="mc-inline mc" alt="" loading="lazy"> Ender pearl</button>
-      <button type="button" class="btn btn-sm btn-outline-secondary" data-sim-kind="trident" aria-pressed="false"><img src="img/items/trident.png" class="mc-inline mc" alt="" loading="lazy"> Riptide</button>
-    </div>
-  </div>
-  <div class="sim-body">
-    <div class="sim-now"><span class="sim-now-value">0.0s</span><span class="sim-now-label">current cooldown</span></div>
-    <div class="sim-bars" aria-live="polite"></div>
-    <div class="sim-axis"><span>Uses &rarr;</span><span class="sim-axis-max"></span></div>
-    <div class="sim-actions">
-      <button type="button" class="btn btn-primary" data-sim-use>Throw a pearl</button>
-      <button type="button" class="btn btn-outline-primary" data-sim-wait>Wait</button>
-      <button type="button" class="btn btn-link" data-sim-reset>Reset</button>
-    </div>
-    <div class="sim-log" aria-live="polite"></div>
-  </div>
-  <div class="sim-note" hidden><i class="bi bi-info-circle text-gold"></i> Example numbers: the server&rsquo;s own will be used here once they are filled in.</div>
-</div>
-<figure class="asmp-clip" data-clip="cooldowns-pearls">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Pearl cooldowns in a long fight</span>
-      <span class="asmp-clip-hint">Throw pearls one after another in a fight and show the cooldown bar on the pearl getting longer each time.</span>
-      <code>cooldowns-pearls</code>
-    </div>
-  </div>
-  <figcaption>Pearl cooldowns in a long fight</figcaption>
-</figure>
-
-</section>
-<section id="relog">
-<h2>Logging out does not reset it</h2>
-
-<p>If you log out in the middle of a fight, whatever was left of your cooldowns is kept. Come back while your fight would still have been going and you get it back.</p>
-
-</section>
-
-          </div>
-          <nav class="pager" aria-label="Pages"><a href="combat.html"><span class="ms-eyebrow">Previous</span><b>Combat</b></a><a href="sleepers.html"><span class="ms-eyebrow">Next</span><b>Sleepers</b></a></nav>
-        </article>
-        <aside class="toc" aria-label="On this page">
-          <span class="ms-eyebrow">On this page</span>
-          <ol></ol>
-        </aside>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/mostudio.js"></script>
-<script src="js/values.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/site.js"></script>
-
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/mostudio.js"></script>
+        <script src="js/values.js"></script>
+        <script src="js/clips.js"></script>
+        <script src="js/site.js"></script>
+    </body>
 </html>

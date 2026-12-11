@@ -1,147 +1,456 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teams — Another SMP</title>
-  <meta name="description" content="You play on a team. Your team shares a base, claims land together, raids other teams and gets raided by them.">
-  <link rel="icon" type="image/png" href="img/logo-512.png">
-  <link rel="apple-touch-icon" href="img/logo-512.png">
-  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/mostudio-theme.css">
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Teams — Another SMP</title>
+        <meta
+            name="description"
+            content="You play on a team. Your team shares a base, claims land together, raids other teams and gets raided by them."
+        />
+        <link rel="icon" type="image/png" href="img/logo-512.png" />
+        <link rel="apple-touch-icon" href="img/logo-512.png" />
+        <script>
+            try {
+                localStorage.getItem("ms-sidebar-collapsed") === "1" &&
+                    document.documentElement.classList.add("ms-sidebar-collapsed");
+            } catch (e) {}
+        </script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="css/mostudio-theme.css" />
+        <link rel="stylesheet" href="css/site.css" />
+    </head>
+    <body>
+        <div class="ms-layout">
+            <aside class="ms-sidebar" id="ms-sidebar">
+                <div class="ms-sidebar-head">
+                    <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+                        <img src="img/logo-512.png" alt="" />
+                        <span class="ms-brand asmp-brand text-fill-image"
+                            ><span class="ms-brand-full">Another<br />SMP</span
+                            ><span class="ms-brand-mini"><img src="img/logo-512.png" alt="" /></span
+                        ></span>
+                    </a>
+                    <button
+                        class="ms-sidebar-toggle"
+                        type="button"
+                        data-ms-toggle="sidebar"
+                        aria-controls="ms-sidebar"
+                        aria-expanded="true"
+                        aria-label="Collapse navigation"
+                    >
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div class="ms-layout">
+                <nav class="ms-nav" aria-label="Main">
+                    <a href="index.html"
+                        ><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a
+                    >
+                    <span class="ms-nav-group">Bases</span
+                    ><a href="teams.html" class="active" aria-current="page"
+                        ><img class="ms-nav-icon" src="img/items/name_tag.png" alt="" /><span class="ms-nav-label"
+                            >Teams</span
+                        ></a
+                    >
+                    <a href="claims.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/reinforced_deepslate.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Claims</span></a
+                    >
+                    <a href="raiding.html"
+                        ><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering: auto" /><span
+                            class="ms-nav-label"
+                            >Raiding</span
+                        ></a
+                    >
+                    <span class="ms-nav-group">Fighting</span
+                    ><a href="combat.html"
+                        ><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt="" /><span
+                            class="ms-nav-label"
+                            >Combat</span
+                        ></a
+                    >
+                    <a href="cooldowns.html"
+                        ><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt="" /><span class="ms-nav-label"
+                            >Cooldowns</span
+                        ></a
+                    >
+                    <a href="sleepers.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/player_head.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Sleepers</span></a
+                    >
+                    <span class="ms-nav-group">The world</span
+                    ><a href="meta.html"
+                        ><img class="ms-nav-icon" src="img/items/barrier.png" alt="" /><span class="ms-nav-label"
+                            >Meta rotation</span
+                        ></a
+                    >
+                    <a href="recipes.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/crafting_table.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Recipes</span></a
+                    >
+                    <a href="tracking.html"
+                        ><img class="ms-nav-icon" src="img/items/compass.png" alt="" /><span class="ms-nav-label"
+                            >Tracking</span
+                        ></a
+                    >
+                    <a href="misc.html"
+                        ><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt="" /><span class="ms-nav-label"
+                            >Everything else</span
+                        ></a
+                    >
+                </nav>
 
-  <aside class="ms-sidebar" id="ms-sidebar">
-    <div class="ms-sidebar-head">
-      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
-        <img src="img/logo-512.png" alt="">
-        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
-      </a>
-      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
-              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
-        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-      </button>
-    </div>
+                <div class="ms-sidebar-footer">
+                    <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+                    <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+                    <p class="mb-0 small">
+                        &copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated
+                        with Mojang or Microsoft.
+                    </p>
+                </div>
+            </aside>
 
-    <nav class="ms-nav" aria-label="Main">
-<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
-<span class="ms-nav-group">Bases</span><a href="teams.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
-<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
-<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
-<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
-<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
-<a href="sleepers.html"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
-<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
-<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
-<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
-<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
-    </nav>
+            <main class="ms-main">
+                <div class="asmp-page">
+                    <div class="asmp-grid">
+                        <article>
+                            <header class="asmp-head">
+                                <img src="img/items/name_tag.png" class="asmp-head-icon mc" alt="" loading="lazy" />
+                                <span class="ms-eyebrow">Fort &middot; Bases</span>
+                                <h1 class="ms-title">Teams</h1>
+                                <p class="ms-rule">
+                                    You play on a team. Your team shares a base, claims land together, raids other teams
+                                    and gets raided by them.
+                                </p>
+                            </header>
+                            <div class="facts">
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Team size</span>
+                                    <div class="fact-value"><span data-v="teams.max_number_of_members"></span></div>
+                                    <div class="fact-note">At most, owner included</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Change cooldown</span>
+                                    <div class="fact-value"><span data-v="teams.change_cooldown"></span></div>
+                                    <div class="fact-note">After joining, leaving or creating</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Invites last</span>
+                                    <div class="fact-value">5 minutes</div>
+                                </div>
+                            </div>
+                            <div class="asmp-prose">
+                                <section id="why">
+                                    <h2>Why you need a team</h2>
 
-    <div class="ms-sidebar-footer">
-      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
-      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
-      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
-    </div>
-  </aside>
+                                    <p>
+                                        On Another SMP almost everything about bases is done as a <strong>team</strong>.
+                                        A team is a small group of players (up to
+                                        <span data-v="teams.max_number_of_members"></span>) who share one base, one
+                                        claim and one set of enemies. You can play in a team of one: just make a team
+                                        with only you in it.
+                                    </p>
+                                    <ul>
+                                        <li>
+                                            <img
+                                                src="img/items/reinforced_deepslate.png"
+                                                class="mc-inline mc-block"
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                            <strong>Claiming land</strong> is done for your team. Every chunk you
+                                            protect belongs to the whole team (see <a href="claims.html">Claims</a>).
+                                        </li>
+                                        <li>
+                                            <img
+                                                src="img/items/tnt.png"
+                                                class="mc-inline mc-block"
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                            <strong>Raiding</strong> needs a team. A player in no team cannot start a
+                                            raid, and is told
+                                            <em
+                                                >&ldquo;You must be in a team to start a raid. Join one or create your
+                                                own!&rdquo;</em
+                                            >
+                                        </li>
+                                        <li>
+                                            <img
+                                                src="img/items/netherite_sword.png"
+                                                class="mc-inline mc"
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                            <strong>Teammates are never put in combat</strong> by each other, so an
+                                            accidental hit on a friend does not lock either of you into a fight (see
+                                            <a href="combat.html">Combat</a>).
+                                        </li>
+                                        <li>
+                                            <img
+                                                src="img/items/compass.png"
+                                                class="mc-inline mc"
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                            <strong>Tracking Compasses</strong> skip your teammates and point at the
+                                            nearest enemy instead (see <a href="tracking.html">Tracking</a>).
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        Your team&rsquo;s name floats in a small line above your name, in your
+                                        team&rsquo;s colour, so everyone can see who you play with. It also appears as
+                                        <code>[Team]</code> in front of your name in chat and in the player list.
+                                    </p>
+                                </section>
+                                <section id="create">
+                                    <h2>Making a team</h2>
 
-  <main class="ms-main">
-    <div class="asmp-page">
-      <div class="asmp-grid">
-        <article>
-          <header class="asmp-head">
-            <img src="img/items/name_tag.png" class="asmp-head-icon mc" alt="" loading="lazy">
-            <span class="ms-eyebrow">Fort &middot; Bases</span>
-            <h1 class="ms-title">Teams</h1>
-            <p class="ms-rule">You play on a team. Your team shares a base, claims land together, raids other teams and gets raided by them.</p>
-          </header>
-          <div class="facts"><div class="fact"><span class="ms-eyebrow">Team size</span><div class="fact-value"><span data-v="teams.max_number_of_members"></span></div><div class="fact-note">At most, owner included</div></div><div class="fact"><span class="ms-eyebrow">Change cooldown</span><div class="fact-value"><span data-v="teams.change_cooldown"></span></div><div class="fact-note">After joining, leaving or creating</div></div><div class="fact"><span class="ms-eyebrow">Invites last</span><div class="fact-value">5 minutes</div></div></div>
-          <div class="asmp-prose">
-<section id="why">
-<h2>Why you need a team</h2>
+                                    <ol class="steps">
+                                        <li>
+                                            <strong>Pick a name and create it</strong>
+                                            <p>
+                                                Type <code>/team create "Metal Heads"</code> (quotes let you use
+                                                spaces). You are now the team&rsquo;s <strong>owner</strong>.
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Give it a colour</strong>
+                                            <p>
+                                                Stand in your claim and type <code>/fort colour #55FF55</code> with any
+                                                hex colour. Your team&rsquo;s name, claim border and map colour all use
+                                                it.
+                                            </p>
+                                        </li>
+                                        <li>
+                                            <strong>Invite your friends</strong>
+                                            <p>
+                                                Only the owner can invite. Type
+                                                <code>/team invite &lt;player&gt;</code> for each friend (see below).
+                                            </p>
+                                        </li>
+                                    </ol>
+                                    <p>
+                                        To rename the team later, use <code>/team rename &lt;new name&gt;</code>. Any
+                                        member of the team can do this.
+                                    </p>
+                                </section>
+                                <section id="invite">
+                                    <h2>Inviting and joining</h2>
 
-<p>On Another SMP almost everything about bases is done as a <strong>team</strong>. A team is a small group of players (up to <span data-v="teams.max_number_of_members"></span>) who share one base, one claim and one set of enemies. You can play in a team of one: just make a team with only you in it.</p>
-<ul><li><img src="img/items/reinforced_deepslate.png" class="mc-inline mc-block" alt="" loading="lazy"> <strong>Claiming land</strong> is done for your team. Every chunk you protect belongs to the whole team (see <a href="claims.html">Claims</a>).</li><li><img src="img/items/tnt.png" class="mc-inline mc-block" alt="" loading="lazy"> <strong>Raiding</strong> needs a team. A player in no team cannot start a raid, and is told <em>&ldquo;You must be in a team to start a raid. Join one or create your own!&rdquo;</em></li><li><img src="img/items/netherite_sword.png" class="mc-inline mc" alt="" loading="lazy"> <strong>Teammates are never put in combat</strong> by each other, so an accidental hit on a friend does not lock either of you into a fight (see <a href="combat.html">Combat</a>).</li><li><img src="img/items/compass.png" class="mc-inline mc" alt="" loading="lazy"> <strong>Tracking Compasses</strong> skip your teammates and point at the nearest enemy instead (see <a href="tracking.html">Tracking</a>).</li></ul>
-<p>Your team&rsquo;s name floats in a small line above your name, in your team&rsquo;s colour, so everyone can see who you play with. It also appears as <code>[Team]</code> in front of your name in chat and in the player list.</p>
+                                    <p>
+                                        A player can only join a team they have been invited to. There is no way to walk
+                                        into someone else&rsquo;s team uninvited.
+                                    </p>
+                                    <div class="flow">
+                                        <div class="flow-step">
+                                            <span class="ms-eyebrow">Step 1</span><b>Owner invites</b
+                                            ><span
+                                                >The team owner types <code>/team invite &lt;player&gt;</code>. The
+                                                player must not be in a team already.</span
+                                            >
+                                        </div>
+                                        <div class="flow-step">
+                                            <span class="ms-eyebrow">Step 2</span><b>Invite arrives</b
+                                            ><span
+                                                >The player gets a chat message with <b>[Accept]</b> and
+                                                <b>[Decline]</b> buttons. It lasts 5 minutes.</span
+                                            >
+                                        </div>
+                                        <div class="flow-step">
+                                            <span class="ms-eyebrow">Step 3</span><b>Accept</b
+                                            ><span
+                                                >Click <b>[Accept]</b> or type <code>/team accept &lt;team&gt;</code>.
+                                                You are now a member.</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <p>
+                                        Clicking <strong>[Decline]</strong> (or typing
+                                        <code>/team decline &lt;team&gt;</code>) turns the invite down, and the owner is
+                                        told. To join another team you must leave yours first.
+                                    </p>
+                                    <figure class="asmp-clip" data-clip="teams-invite">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title"
+                                                    >Clip: Creating a team and inviting a friend</span
+                                                >
+                                                <span class="asmp-clip-hint"
+                                                    >Show /team create, the invite message with its [Accept] and
+                                                    [Decline] buttons, and the team name appearing above the new
+                                                    member&rsquo;s head.</span
+                                                >
+                                                <code>teams-invite</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Creating a team and inviting a friend</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="leave">
+                                    <h2>Leaving a team</h2>
 
-</section>
-<section id="create">
-<h2>Making a team</h2>
+                                    <p>
+                                        Type <code>/team leave</code>. If you are the <strong>last member</strong>, the
+                                        team is disbanded and
+                                        <strong>its whole claim and every chunk protector is removed</strong>, so think
+                                        before the last person leaves.
+                                    </p>
+                                    <p>
+                                        The <strong>owner can leave too</strong>. If anyone is left on the team, the
+                                        next member becomes its owner.
+                                    </p>
+                                    <div class="callout callout-warn">
+                                        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                        <div>
+                                            <span class="callout-title">No leaving mid-raid</span>
+                                            <p>
+                                                You cannot leave your team in the middle of a raid, whether your team is
+                                                raiding or being raided. You are told
+                                                <em
+                                                    >&ldquo;You cannot leave your team in the middle of a
+                                                    raid!&rdquo;</em
+                                                >
+                                                Wait for the raid to end.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <h3>Removing a member</h3>
+                                    <p>
+                                        The owner can remove a member with <code>/team kick &lt;player&gt;</code>, or by
+                                        shift+right-clicking them in <code>/fort manage-here</code> &rarr;
+                                        <strong>Team Members</strong> and typing the confirmation. The player is told
+                                        they were removed, and it does not start their team change cooldown, so they can
+                                        join another team straight away.
+                                    </p>
+                                    <p>
+                                        Nobody can remove the <strong>owner</strong>: the only way they leave is by
+                                        typing <code>/team leave</code> themselves. Members cannot be removed in the
+                                        middle of a raid either.
+                                    </p>
+                                </section>
+                                <section id="cooldown">
+                                    <h2>The team change cooldown</h2>
 
-<ol class="steps"><li><strong>Pick a name and create it</strong><p>Type <code>/team create "Metal Heads"</code> (quotes let you use spaces). You are now the team&rsquo;s <strong>owner</strong>.</p></li><li><strong>Give it a colour</strong><p>Stand in your claim and type <code>/fort colour #55FF55</code> with any hex colour. Your team&rsquo;s name, claim border and map colour all use it.</p></li><li><strong>Invite your friends</strong><p>Only the owner can invite. Type <code>/team invite &lt;player&gt;</code> for each friend (see below).</p></li></ol>
-<p>To rename the team later, use <code>/team rename &lt;new name&gt;</code>. Any member of the team can do this.</p>
+                                    <p>
+                                        After you <strong>leave</strong> a team, <strong>create</strong> a team or
+                                        <strong>accept</strong> an invite, you must wait
+                                        <span data-v="teams.change_cooldown"></span> before you can do any of those
+                                        three things again. This stops players hopping between teams in the middle of a
+                                        war, for example to spy on a base or dodge a raid.
+                                    </p>
+                                    <p>
+                                        While you are on the cooldown, team owners cannot invite you either: they are
+                                        told you changed team recently and how long is left.
+                                    </p>
+                                </section>
+                                <section id="members">
+                                    <h2>What members can do</h2>
 
-</section>
-<section id="invite">
-<h2>Inviting and joining</h2>
+                                    <p>
+                                        Every member of a team can do <strong>anything</strong> in its claim: build,
+                                        break blocks, open chests, use doors, change behaviours and manage the claim.
+                                        Anyone you invite is trusted with everything, so only invite people you trust.
+                                    </p>
+                                </section>
+                                <section id="commands">
+                                    <h2>Team commands</h2>
+                                    <div class="table-responsive">
+                                        <table class="table cmds">
+                                            <thead>
+                                                <tr>
+                                                    <th>Command</th>
+                                                    <th>What it does</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><code>/team create &lt;name&gt;</code></td>
+                                                    <td>Creates a team led by you.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team invite &lt;player&gt;</code></td>
+                                                    <td>
+                                                        Invites a player in no team to yours. Owner only. Lasts 5
+                                                        minutes.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team accept &lt;team&gt;</code></td>
+                                                    <td>Joins a team that invited you.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team decline &lt;team&gt;</code></td>
+                                                    <td>Turns an invite down.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team leave</code></td>
+                                                    <td>Leaves your team. The last member leaving disbands it.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team kick &lt;player&gt;</code></td>
+                                                    <td>
+                                                        Removes a member from your team. Owner only, never the owner,
+                                                        and not during a raid.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team rename &lt;name&gt;</code></td>
+                                                    <td>Renames your team.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team find-team &lt;player&gt;</code></td>
+                                                    <td>Shows which team a player is on.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team list</code></td>
+                                                    <td>Lists every team.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>/team list-members &lt;team&gt;</code></td>
+                                                    <td>Lists a team&rsquo;s members.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </section>
+                            </div>
+                            <nav class="pager" aria-label="Pages">
+                                <a href="index.html"><span class="ms-eyebrow">Previous</span><b>Home</b></a
+                                ><a href="claims.html"><span class="ms-eyebrow">Next</span><b>Claims</b></a>
+                            </nav>
+                        </article>
+                        <aside class="toc" aria-label="On this page">
+                            <span class="ms-eyebrow">On this page</span>
+                            <ol></ol>
+                        </aside>
+                    </div>
+                </div>
+            </main>
+        </div>
 
-<p>A player can only join a team they have been invited to. There is no way to walk into someone else&rsquo;s team uninvited.</p>
-<div class="flow"><div class="flow-step"><span class="ms-eyebrow">Step 1</span><b>Owner invites</b><span>The team owner types <code>/team invite &lt;player&gt;</code>. The player must not be in a team already.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 2</span><b>Invite arrives</b><span>The player gets a chat message with <b>[Accept]</b> and <b>[Decline]</b> buttons. It lasts 5 minutes.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 3</span><b>Accept</b><span>Click <b>[Accept]</b> or type <code>/team accept &lt;team&gt;</code>. You are now a member.</span></div></div>
-<p>Clicking <strong>[Decline]</strong> (or typing <code>/team decline &lt;team&gt;</code>) turns the invite down, and the owner is told. To join another team you must leave yours first.</p>
-<figure class="asmp-clip" data-clip="teams-invite">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Creating a team and inviting a friend</span>
-      <span class="asmp-clip-hint">Show /team create, the invite message with its [Accept] and [Decline] buttons, and the team name appearing above the new member&rsquo;s head.</span>
-      <code>teams-invite</code>
-    </div>
-  </div>
-  <figcaption>Creating a team and inviting a friend</figcaption>
-</figure>
-
-</section>
-<section id="leave">
-<h2>Leaving a team</h2>
-
-<p>Type <code>/team leave</code>. If you are the <strong>last member</strong>, the team is disbanded and <strong>its whole claim and every chunk protector is removed</strong>, so think before the last person leaves.</p>
-<p>The <strong>owner can leave too</strong>. If anyone is left on the team, the next member becomes its owner.</p>
-<div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><span class="callout-title">No leaving mid-raid</span><p>You cannot leave your team in the middle of a raid, whether your team is raiding or being raided. You are told <em>&ldquo;You cannot leave your team in the middle of a raid!&rdquo;</em> Wait for the raid to end.</p></div></div>
-<h3>Removing a member</h3>
-<p>The owner can remove a member with <code>/team kick &lt;player&gt;</code>, or by shift+right-clicking them in <code>/fort manage-here</code> &rarr; <strong>Team Members</strong> and typing the confirmation. The player is told they were removed, and it does not start their team change cooldown, so they can join another team straight away.</p>
-<p>Nobody can remove the <strong>owner</strong>: the only way they leave is by typing <code>/team leave</code> themselves. Members cannot be removed in the middle of a raid either.</p>
-
-</section>
-<section id="cooldown">
-<h2>The team change cooldown</h2>
-
-<p>After you <strong>leave</strong> a team, <strong>create</strong> a team or <strong>accept</strong> an invite, you must wait <span data-v="teams.change_cooldown"></span> before you can do any of those three things again. This stops players hopping between teams in the middle of a war, for example to spy on a base or dodge a raid.</p>
-<p>While you are on the cooldown, team owners cannot invite you either: they are told you changed team recently and how long is left.</p>
-
-</section>
-<section id="members">
-<h2>What members can do</h2>
-
-<p>Every member of a team can do <strong>anything</strong> in its claim: build, break blocks, open chests, use doors, change behaviours and manage the claim. Anyone you invite is trusted with everything, so only invite people you trust.</p>
-
-</section>
-<section id="commands">
-<h2>Team commands</h2>
-<div class="table-responsive"><table class="table cmds"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/team create &lt;name&gt;</code></td><td>Creates a team led by you.</td></tr><tr><td><code>/team invite &lt;player&gt;</code></td><td>Invites a player in no team to yours. Owner only. Lasts 5 minutes.</td></tr><tr><td><code>/team accept &lt;team&gt;</code></td><td>Joins a team that invited you.</td></tr><tr><td><code>/team decline &lt;team&gt;</code></td><td>Turns an invite down.</td></tr><tr><td><code>/team leave</code></td><td>Leaves your team. The last member leaving disbands it.</td></tr><tr><td><code>/team kick &lt;player&gt;</code></td><td>Removes a member from your team. Owner only, never the owner, and not during a raid.</td></tr><tr><td><code>/team rename &lt;name&gt;</code></td><td>Renames your team.</td></tr><tr><td><code>/team find-team &lt;player&gt;</code></td><td>Shows which team a player is on.</td></tr><tr><td><code>/team list</code></td><td>Lists every team.</td></tr><tr><td><code>/team list-members &lt;team&gt;</code></td><td>Lists a team&rsquo;s members.</td></tr></tbody></table></div>
-</section>
-
-          </div>
-          <nav class="pager" aria-label="Pages"><a href="index.html"><span class="ms-eyebrow">Previous</span><b>Home</b></a><a href="claims.html"><span class="ms-eyebrow">Next</span><b>Claims</b></a></nav>
-        </article>
-        <aside class="toc" aria-label="On this page">
-          <span class="ms-eyebrow">On this page</span>
-          <ol></ol>
-        </aside>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/mostudio.js"></script>
-<script src="js/values.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/site.js"></script>
-
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/mostudio.js"></script>
+        <script src="js/values.js"></script>
+        <script src="js/clips.js"></script>
+        <script src="js/site.js"></script>
+    </body>
 </html>

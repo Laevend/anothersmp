@@ -1,163 +1,395 @@
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sleepers — Another SMP</title>
-  <meta name="description" content="Logging out does not make you disappear. Your character stays in the world as a sleeper, and other players can loot it or kill it.">
-  <link rel="icon" type="image/png" href="img/logo-512.png">
-  <link rel="apple-touch-icon" href="img/logo-512.png">
-  <script>try{localStorage.getItem('ms-sidebar-collapsed')==='1'&&document.documentElement.classList.add('ms-sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/mostudio-theme.css">
-  <link rel="stylesheet" href="css/site.css">
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sleepers — Another SMP</title>
+        <meta
+            name="description"
+            content="Logging out does not make you disappear. Your character stays in the world as a sleeper, and other players can loot it or kill it."
+        />
+        <link rel="icon" type="image/png" href="img/logo-512.png" />
+        <link rel="apple-touch-icon" href="img/logo-512.png" />
+        <script>
+            try {
+                localStorage.getItem("ms-sidebar-collapsed") === "1" &&
+                    document.documentElement.classList.add("ms-sidebar-collapsed");
+            } catch (e) {}
+        </script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+        <link rel="stylesheet" href="css/mostudio-theme.css" />
+        <link rel="stylesheet" href="css/site.css" />
+    </head>
+    <body>
+        <div class="ms-layout">
+            <aside class="ms-sidebar" id="ms-sidebar">
+                <div class="ms-sidebar-head">
+                    <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
+                        <img src="img/logo-512.png" alt="" />
+                        <span class="ms-brand asmp-brand text-fill-image"
+                            ><span class="ms-brand-full">Another<br />SMP</span
+                            ><span class="ms-brand-mini"><img src="img/logo-512.png" alt="" /></span
+                        ></span>
+                    </a>
+                    <button
+                        class="ms-sidebar-toggle"
+                        type="button"
+                        data-ms-toggle="sidebar"
+                        aria-controls="ms-sidebar"
+                        aria-expanded="true"
+                        aria-label="Collapse navigation"
+                    >
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div class="ms-layout">
+                <nav class="ms-nav" aria-label="Main">
+                    <a href="index.html"
+                        ><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a
+                    >
+                    <span class="ms-nav-group">Bases</span
+                    ><a href="teams.html"
+                        ><img class="ms-nav-icon" src="img/items/name_tag.png" alt="" /><span class="ms-nav-label"
+                            >Teams</span
+                        ></a
+                    >
+                    <a href="claims.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/reinforced_deepslate.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Claims</span></a
+                    >
+                    <a href="raiding.html"
+                        ><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering: auto" /><span
+                            class="ms-nav-label"
+                            >Raiding</span
+                        ></a
+                    >
+                    <span class="ms-nav-group">Fighting</span
+                    ><a href="combat.html"
+                        ><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt="" /><span
+                            class="ms-nav-label"
+                            >Combat</span
+                        ></a
+                    >
+                    <a href="cooldowns.html"
+                        ><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt="" /><span class="ms-nav-label"
+                            >Cooldowns</span
+                        ></a
+                    >
+                    <a href="sleepers.html" class="active" aria-current="page"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/player_head.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Sleepers</span></a
+                    >
+                    <span class="ms-nav-group">The world</span
+                    ><a href="meta.html"
+                        ><img class="ms-nav-icon" src="img/items/barrier.png" alt="" /><span class="ms-nav-label"
+                            >Meta rotation</span
+                        ></a
+                    >
+                    <a href="recipes.html"
+                        ><img
+                            class="ms-nav-icon"
+                            src="img/items/crafting_table.png"
+                            alt=""
+                            style="image-rendering: auto"
+                        /><span class="ms-nav-label">Recipes</span></a
+                    >
+                    <a href="tracking.html"
+                        ><img class="ms-nav-icon" src="img/items/compass.png" alt="" /><span class="ms-nav-label"
+                            >Tracking</span
+                        ></a
+                    >
+                    <a href="misc.html"
+                        ><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt="" /><span class="ms-nav-label"
+                            >Everything else</span
+                        ></a
+                    >
+                </nav>
 
-  <aside class="ms-sidebar" id="ms-sidebar">
-    <div class="ms-sidebar-head">
-      <a href="index.html" class="asmp-brand-row text-decoration-none" aria-label="Another SMP home">
-        <img src="img/logo-512.png" alt="">
-        <span class="ms-brand asmp-brand text-fill-image"><span class="ms-brand-full">Another<br>SMP</span><span class="ms-brand-mini"><img src="img/logo-512.png" alt=""></span></span>
-      </a>
-      <button class="ms-sidebar-toggle" type="button" data-ms-toggle="sidebar"
-              aria-controls="ms-sidebar" aria-expanded="true" aria-label="Collapse navigation">
-        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
-      </button>
-    </div>
+                <div class="ms-sidebar-footer">
+                    <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
+                    <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
+                    <p class="mb-0 small">
+                        &copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated
+                        with Mojang or Microsoft.
+                    </p>
+                </div>
+            </aside>
 
-    <nav class="ms-nav" aria-label="Main">
-<a href="index.html"><i class="bi bi-house" aria-hidden="true"></i><span class="ms-nav-label">Home</span></a>
-<span class="ms-nav-group">Bases</span><a href="teams.html"><img class="ms-nav-icon" src="img/items/name_tag.png" alt=""><span class="ms-nav-label">Teams</span></a>
-<a href="claims.html"><img class="ms-nav-icon" src="img/items/reinforced_deepslate.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Claims</span></a>
-<a href="raiding.html"><img class="ms-nav-icon" src="img/items/tnt.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Raiding</span></a>
-<span class="ms-nav-group">Fighting</span><a href="combat.html"><img class="ms-nav-icon" src="img/items/netherite_sword.png" alt=""><span class="ms-nav-label">Combat</span></a>
-<a href="cooldowns.html"><img class="ms-nav-icon" src="img/items/ender_pearl.png" alt=""><span class="ms-nav-label">Cooldowns</span></a>
-<a href="sleepers.html" class="active" aria-current="page"><img class="ms-nav-icon" src="img/items/player_head.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Sleepers</span></a>
-<span class="ms-nav-group">The world</span><a href="meta.html"><img class="ms-nav-icon" src="img/items/barrier.png" alt=""><span class="ms-nav-label">Meta rotation</span></a>
-<a href="recipes.html"><img class="ms-nav-icon" src="img/items/crafting_table.png" alt="" style="image-rendering:auto"><span class="ms-nav-label">Recipes</span></a>
-<a href="tracking.html"><img class="ms-nav-icon" src="img/items/compass.png" alt=""><span class="ms-nav-label">Tracking</span></a>
-<a href="misc.html"><img class="ms-nav-icon" src="img/items/enchanted_book.png" alt=""><span class="ms-nav-label">Everything else</span></a>
-    </nav>
+            <main class="ms-main">
+                <div class="asmp-page">
+                    <div class="asmp-grid">
+                        <article>
+                            <header class="asmp-head">
+                                <img
+                                    src="img/items/player_head.png"
+                                    class="asmp-head-icon mc-block"
+                                    alt=""
+                                    loading="lazy"
+                                />
+                                <span class="ms-eyebrow">Sleepers &middot; Fighting</span>
+                                <h1 class="ms-title">Sleepers</h1>
+                                <p class="ms-rule">
+                                    Logging out does not make you disappear. Your character stays in the world as a
+                                    sleeper, and other players can loot it or kill it.
+                                </p>
+                            </header>
+                            <div class="facts">
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Respawn locations</span>
+                                    <div class="fact-value"><span data-v="respawn.max_total"></span></div>
+                                    <div class="fact-note">Beds and anchors together</div>
+                                </div>
+                                <div class="fact">
+                                    <span class="ms-eyebrow">Same bed again after</span>
+                                    <div class="fact-value"><span data-v="respawn.cooldown_seconds"></span></div>
+                                </div>
+                            </div>
+                            <div class="asmp-prose">
+                                <section id="what">
+                                    <h2>What a sleeper is</h2>
 
-    <div class="ms-sidebar-footer">
-      <span class="ms-eyebrow ms-eyebrow-tight mb-2">Server address</span>
-      <p class="mb-4 text-white fw-bold"><span data-v="server.address"></span></p>
-      <p class="mb-0 small">&copy;2026 Another SMP. A player&rsquo;s guide to the server&rsquo;s mechanics. Not affiliated with Mojang or Microsoft.</p>
-    </div>
-  </aside>
+                                    <p>
+                                        When you log out, your character <strong>stays in the world</strong> exactly
+                                        where you were, wearing your armour and holding your items. This is your
+                                        <strong>sleeper</strong>. Everything that happens to it happens to you: if it is
+                                        hurt, you log back in hurt; if items are taken from it, they are gone from your
+                                        inventory.
+                                    </p>
+                                    <ul>
+                                        <li>
+                                            If you were standing still, your sleeper <strong>sits</strong> on the
+                                            ground.
+                                        </li>
+                                        <li>
+                                            If you were moving or falling as you left, it
+                                            <strong>crouches</strong> instead. A crouching sleeper can be pushed around.
+                                        </li>
+                                        <li>
+                                            <span data-if="sleepers.show_name"
+                                                >Your name floats above it, visible from up to
+                                                <span data-v="sleepers.name_distance"></span> away (blocks in the way
+                                                hide it).</span
+                                            >
+                                        </li>
+                                    </ul>
+                                    <div class="callout callout-warn">
+                                        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                        <div>
+                                            <span class="callout-title">Where to log out</span>
+                                            <p>
+                                                <strong>Always log out somewhere safe</strong>, like inside your own
+                                                claim and away from where enemies can reach. A sleeper in the open is
+                                                free loot.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <figure class="asmp-clip" data-clip="sleepers-logout">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: Logging out leaves a sleeper</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Log out while standing still (it sits) and while running (it
+                                                    crouches), then walk up to the sleepers from another player&rsquo;s
+                                                    view.</span
+                                                >
+                                                <code>sleepers-logout</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Logging out leaves a sleeper</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="interact">
+                                    <h2>Interacting with sleepers</h2>
 
-  <main class="ms-main">
-    <div class="asmp-page">
-      <div class="asmp-grid">
-        <article>
-          <header class="asmp-head">
-            <img src="img/items/player_head.png" class="asmp-head-icon mc-block" alt="" loading="lazy">
-            <span class="ms-eyebrow">Sleepers &middot; Fighting</span>
-            <h1 class="ms-title">Sleepers</h1>
-            <p class="ms-rule">Logging out does not make you disappear. Your character stays in the world as a sleeper, and other players can loot it or kill it.</p>
-          </header>
-          <div class="facts"><div class="fact"><span class="ms-eyebrow">Respawn locations</span><div class="fact-value"><span data-v="respawn.max_total"></span></div><div class="fact-note">Beds and anchors together</div></div><div class="fact"><span class="ms-eyebrow">Same bed again after</span><div class="fact-value"><span data-v="respawn.cooldown_seconds"></span></div></div></div>
-          <div class="asmp-prose">
-<section id="what">
-<h2>What a sleeper is</h2>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap"><kbd>Right-click</kbd></td>
+                                                    <td>Sits it down, or stands it up crouching.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">
+                                                        <kbd>Sneak</kbd> + <kbd>Right-click</kbd>
+                                                    </td>
+                                                    <td>
+                                                        <strong>Opens its inventory.</strong> You can take items out of
+                                                        it. Only one player can look at a sleeper&rsquo;s inventory at a
+                                                        time, and it closes if you walk away.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap"><kbd>Attack</kbd></td>
+                                                    <td>Hurts it, just like hitting the player.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <figure class="asmp-clip" data-clip="sleepers-loot">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: Looting a sleeper</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Sneak and right-click a sleeper to open its inventory and take
+                                                    something out.</span
+                                                >
+                                                <code>sleepers-loot</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>Looting a sleeper</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="killing">
+                                    <h2>Killing a sleeper</h2>
 
-<p>When you log out, your character <strong>stays in the world</strong> exactly where you were, wearing your armour and holding your items. This is your <strong>sleeper</strong>. Everything that happens to it happens to you: if it is hurt, you log back in hurt; if items are taken from it, they are gone from your inventory.</p>
-<ul><li>If you were standing still, your sleeper <strong>sits</strong> on the ground.</li><li>If you were moving or falling as you left, it <strong>crouches</strong> instead. A crouching sleeper can be pushed around.</li><li><span data-if="sleepers.show_name">Your name floats above it, visible from up to <span data-v="sleepers.name_distance"></span> away (blocks in the way hide it).</span></li></ul>
-<div class="callout callout-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><span class="callout-title">Where to log out</span><p><strong>Always log out somewhere safe</strong>, like inside your own claim and away from where enemies can reach. A sleeper in the open is free loot.</p></div></div>
-<figure class="asmp-clip" data-clip="sleepers-logout">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Logging out leaves a sleeper</span>
-      <span class="asmp-clip-hint">Log out while standing still (it sits) and while running (it crouches), then walk up to the sleepers from another player&rsquo;s view.</span>
-      <code>sleepers-logout</code>
-    </div>
-  </div>
-  <figcaption>Logging out leaves a sleeper</figcaption>
-</figure>
+                                    <p>A sleeper can be killed like any player. When it dies:</p>
+                                    <ul>
+                                        <li>
+                                            Everything in its inventory <strong>drops</strong> on the ground<span
+                                                data-if="sleepers.drop_ender_chest_on_death"
+                                                >,
+                                                <strong
+                                                    >and so does everything in the player&rsquo;s ender chest</strong
+                                                ></span
+                                            >.
+                                        </li>
+                                        <li>
+                                            <span data-if="sleepers.announce_deaths"
+                                                >Its death is <strong>announced in chat</strong>, like a
+                                                player&rsquo;s.</span
+                                            >
+                                        </li>
+                                        <li>
+                                            When its player next logs in, they go straight to the
+                                            <a href="#respawn-menu">respawn menu</a>, as if they had just died.
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        A sleeper holding a totem of undying can be saved by it, but only if its
+                                        player&rsquo;s <a href="combat.html#totems">totem cooldown</a> is over. If the
+                                        totem saves it, the cooldown starts.
+                                    </p>
+                                </section>
+                                <section id="respawn-menu">
+                                    <h2>The respawn menu</h2>
 
-</section>
-<section id="interact">
-<h2>Interacting with sleepers</h2>
+                                    <p>
+                                        When you die, you do not respawn straight away. You wait in an empty void,
+                                        <strong>frozen, invisible and unable to be hurt</strong>, and choose where to go
+                                        from a menu. It also shows who killed you.
+                                    </p>
+                                    <div class="flow">
+                                        <div class="flow-step">
+                                            <span class="ms-eyebrow">Step 1</span><b>You die</b
+                                            ><span>You are taken to the void and the respawn menu opens.</span>
+                                        </div>
+                                        <div class="flow-step">
+                                            <span class="ms-eyebrow">Step 2</span><b>Choose</b
+                                            ><span>Pick one of your beds or respawn anchors, or world spawn.</span>
+                                        </div>
+                                        <div class="flow-step">
+                                            <span class="ms-eyebrow">Step 3</span><b>Respawn</b
+                                            ><span>You appear there, ready to go.</span>
+                                        </div>
+                                    </div>
+                                    <h3>Beds and anchors</h3>
+                                    <p>
+                                        Every bed and respawn anchor you set your spawn at (by sleeping in the bed, or
+                                        using the charged anchor, as normal) is <strong>added to your menu</strong>. You
+                                        can keep up to <span data-v="respawn.max_beds"></span> and
+                                        <span data-v="respawn.max_anchors"></span>, and
+                                        <span data-v="respawn.max_total"></span> in total. When you are full, delete one
+                                        in the menu before adding another.
+                                    </p>
+                                    <ul>
+                                        <li>
+                                            <strong>Rename</strong> each one so you remember which is which (&ldquo;Main
+                                            base&rdquo;, &ldquo;Nether hub&rdquo;).
+                                        </li>
+                                        <li>
+                                            After respawning at a bed or anchor, you must wait
+                                            <span data-v="respawn.cooldown_seconds"></span> before using
+                                            <strong>that same one</strong> again. The menu shows a timer.
+                                        </li>
+                                        <li>
+                                            Respawning at an anchor uses up one of its charges, as normal. The menu
+                                            shows how charged each anchor is.
+                                        </li>
+                                        <li>If a bed or anchor has been broken, it can no longer be chosen.</li>
+                                    </ul>
+                                    <h3>World spawn</h3>
+                                    <p>
+                                        Choosing world spawn
+                                        <span data-if="random_respawn.enabled"
+                                            >puts you at a <strong>random spot</strong> within
+                                            <span data-v="random_respawn.radius"></span> of the world&rsquo;s spawn
+                                            point (see <a href="misc.html#random-spawn">random spawn</a>).</span
+                                        ><span data-unless="random_respawn.enabled"
+                                            >puts you at the world&rsquo;s spawn point.</span
+                                        >
+                                    </p>
+                                    <figure class="asmp-clip" data-clip="sleepers-respawn-menu">
+                                        <div class="asmp-clip-frame">
+                                            <div class="asmp-clip-empty">
+                                                <i class="bi bi-film" aria-hidden="true"></i>
+                                                <span class="asmp-clip-title">Clip: The respawn menu</span>
+                                                <span class="asmp-clip-hint"
+                                                    >Die, then show the void, the menu with a few named beds and
+                                                    anchors, a cooldown timer, and respawning at one of them.</span
+                                                >
+                                                <code>sleepers-respawn-menu</code>
+                                            </div>
+                                        </div>
+                                        <figcaption>The respawn menu</figcaption>
+                                    </figure>
+                                </section>
+                                <section id="invisible">
+                                    <h2>Invisible killers stay hidden</h2>
 
-<div class="table-responsive"><table class="table"><tbody>
-<tr><td class="text-nowrap"><kbd>Right-click</kbd></td><td>Sits it down, or stands it up crouching.</td></tr>
-<tr><td class="text-nowrap"><kbd>Sneak</kbd> + <kbd>Right-click</kbd></td><td><strong>Opens its inventory.</strong> You can take items out of it. Only one player can look at a sleeper&rsquo;s inventory at a time, and it closes if you walk away.</td></tr>
-<tr><td class="text-nowrap"><kbd>Attack</kbd></td><td>Hurts it, just like hitting the player.</td></tr>
-</tbody></table></div>
-<figure class="asmp-clip" data-clip="sleepers-loot">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: Looting a sleeper</span>
-      <span class="asmp-clip-hint">Sneak and right-click a sleeper to open its inventory and take something out.</span>
-      <code>sleepers-loot</code>
-    </div>
-  </div>
-  <figcaption>Looting a sleeper</figcaption>
-</figure>
+                                    <p>
+                                        If someone kills you (or your sleeper) while they are
+                                        <strong>invisible</strong>, their name is scrambled in the death message and the
+                                        respawn menu, so drinking an invisibility potion really does keep who you are a
+                                        secret.
+                                    </p>
+                                    <p>
+                                        The same goes for deaths posted in the server&rsquo;s Discord: there, an
+                                        invisible killer&rsquo;s name is shown as <strong>???</strong>.
+                                    </p>
+                                </section>
+                            </div>
+                            <nav class="pager" aria-label="Pages">
+                                <a href="cooldowns.html"><span class="ms-eyebrow">Previous</span><b>Cooldowns</b></a
+                                ><a href="meta.html"><span class="ms-eyebrow">Next</span><b>Meta rotation</b></a>
+                            </nav>
+                        </article>
+                        <aside class="toc" aria-label="On this page">
+                            <span class="ms-eyebrow">On this page</span>
+                            <ol></ol>
+                        </aside>
+                    </div>
+                </div>
+            </main>
+        </div>
 
-</section>
-<section id="killing">
-<h2>Killing a sleeper</h2>
-
-<p>A sleeper can be killed like any player. When it dies:</p>
-<ul><li>Everything in its inventory <strong>drops</strong> on the ground<span data-if="sleepers.drop_ender_chest_on_death">, <strong>and so does everything in the player&rsquo;s ender chest</strong></span>.</li><li><span data-if="sleepers.announce_deaths">Its death is <strong>announced in chat</strong>, like a player&rsquo;s.</span></li><li>When its player next logs in, they go straight to the <a href="#respawn-menu">respawn menu</a>, as if they had just died.</li></ul>
-<p>A sleeper holding a totem of undying can be saved by it, but only if its player&rsquo;s <a href="combat.html#totems">totem cooldown</a> is over. If the totem saves it, the cooldown starts.</p>
-
-</section>
-<section id="respawn-menu">
-<h2>The respawn menu</h2>
-
-<p>When you die, you do not respawn straight away. You wait in an empty void, <strong>frozen, invisible and unable to be hurt</strong>, and choose where to go from a menu. It also shows who killed you.</p>
-<div class="flow"><div class="flow-step"><span class="ms-eyebrow">Step 1</span><b>You die</b><span>You are taken to the void and the respawn menu opens.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 2</span><b>Choose</b><span>Pick one of your beds or respawn anchors, or world spawn.</span></div><div class="flow-step"><span class="ms-eyebrow">Step 3</span><b>Respawn</b><span>You appear there, ready to go.</span></div></div>
-<h3>Beds and anchors</h3>
-<p>Every bed and respawn anchor you set your spawn at (by sleeping in the bed, or using the charged anchor, as normal) is <strong>added to your menu</strong>. You can keep up to <span data-v="respawn.max_beds"></span> and <span data-v="respawn.max_anchors"></span>, and <span data-v="respawn.max_total"></span> in total. When you are full, delete one in the menu before adding another.</p>
-<ul><li><strong>Rename</strong> each one so you remember which is which (&ldquo;Main base&rdquo;, &ldquo;Nether hub&rdquo;).</li><li>After respawning at a bed or anchor, you must wait <span data-v="respawn.cooldown_seconds"></span> before using <strong>that same one</strong> again. The menu shows a timer.</li><li>Respawning at an anchor uses up one of its charges, as normal. The menu shows how charged each anchor is.</li><li>If a bed or anchor has been broken, it can no longer be chosen.</li></ul>
-<h3>World spawn</h3>
-<p>Choosing world spawn <span data-if="random_respawn.enabled">puts you at a <strong>random spot</strong> within <span data-v="random_respawn.radius"></span> of the world&rsquo;s spawn point (see <a href="misc.html#random-spawn">random spawn</a>).</span><span data-unless="random_respawn.enabled">puts you at the world&rsquo;s spawn point.</span></p>
-<figure class="asmp-clip" data-clip="sleepers-respawn-menu">
-  <div class="asmp-clip-frame">
-    <div class="asmp-clip-empty">
-      <i class="bi bi-film" aria-hidden="true"></i>
-      <span class="asmp-clip-title">Clip: The respawn menu</span>
-      <span class="asmp-clip-hint">Die, then show the void, the menu with a few named beds and anchors, a cooldown timer, and respawning at one of them.</span>
-      <code>sleepers-respawn-menu</code>
-    </div>
-  </div>
-  <figcaption>The respawn menu</figcaption>
-</figure>
-
-</section>
-<section id="invisible">
-<h2>Invisible killers stay hidden</h2>
-
-<p>If someone kills you (or your sleeper) while they are <strong>invisible</strong>, their name is scrambled in the death message and the respawn menu, so drinking an invisibility potion really does keep who you are a secret.</p>
-<p>The same goes for deaths posted in the server&rsquo;s Discord: there, an invisible killer&rsquo;s name is shown as <strong>???</strong>.</p>
-
-</section>
-
-          </div>
-          <nav class="pager" aria-label="Pages"><a href="cooldowns.html"><span class="ms-eyebrow">Previous</span><b>Cooldowns</b></a><a href="meta.html"><span class="ms-eyebrow">Next</span><b>Meta rotation</b></a></nav>
-        </article>
-        <aside class="toc" aria-label="On this page">
-          <span class="ms-eyebrow">On this page</span>
-          <ol></ol>
-        </aside>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/mostudio.js"></script>
-<script src="js/values.js"></script>
-<script src="js/clips.js"></script>
-<script src="js/site.js"></script>
-
-</body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/mostudio.js"></script>
+        <script src="js/values.js"></script>
+        <script src="js/clips.js"></script>
+        <script src="js/site.js"></script>
+    </body>
 </html>
